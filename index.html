@@ -599,4 +599,642 @@
       letter-spacing: .13em;
     }
 
-    .step-card h3 { margin: 8px 0 5px; font-size: 
+    .step-card h3 { margin: 8px 0 5px; font-size: 14px; }
+    .step-card p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
+
+    .notice {
+      padding: 14px 15px;
+      border: 1px solid #38272a;
+      border-radius: 11px;
+      background: #1a1112;
+      color: #c4b6b7;
+      font-size: 10px;
+      line-height: 1.7;
+    }
+
+    .footer {
+      padding: 22px 0;
+      border-top: 1px solid #ffffff12;
+      background: #050505;
+      color: #aaa;
+      font-size: 10px;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    .footer strong { color: #ff626d; letter-spacing: .1em; }
+
+    .modal {
+      position: fixed;
+      z-index: 50;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: #000d;
+      backdrop-filter: blur(5px);
+    }
+
+    .modal-card {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 420px);
+      padding: 22px;
+      border: 1px solid #484848;
+      border-radius: 17px;
+      background: #171717;
+      box-shadow: 0 24px 70px #000b;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 11px;
+      right: 11px;
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border: 1px solid #393939;
+      border-radius: 50%;
+      background: #222;
+      color: white;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .modal-brand {
+      color: #ff6973;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: .15em;
+    }
+
+    .modal-card h2 {
+      margin: 6px 38px 3px 0;
+      font-size: 26px;
+      letter-spacing: -.04em;
+    }
+
+    .modal-type {
+      display: inline-block;
+      margin-top: 5px;
+      padding: 5px 9px;
+      border-radius: 15px;
+      background: #e5273525;
+      color: #ff8b92;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .modal-description {
+      margin: 14px 0 8px;
+      color: #c0c0c0;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .modal-note {
+      margin: 10px 0 0;
+      color: #999;
+      font-size: 10px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 850px) {
+      .hero-inner { gap: 28px; }
+      .hero-photo { min-height: 310px; }
+      .vehicle-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .filter-panel { grid-template-columns: 1fr 1fr; }
+      .search-wrap { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 680px) {
+      .header-inner { min-height: 64px; }
+      .menu-toggle { display: grid; }
+
+      .nav {
+        position: absolute;
+        top: calc(100% + 7px);
+        right: 0;
+        left: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        background: #151515;
+        box-shadow: 0 16px 35px #0009;
+      }
+
+      .nav.open { display: flex; }
+      .nav a { padding: 11px; border-radius: 8px; }
+      .nav .nav-cta { margin-top: 4px; text-align: center; }
+
+      .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 23px;
+        padding-top: 40px;
+        padding-bottom: 32px;
+      }
+
+      .hero-photo { min-height: 275px; }
+      .section-heading { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media (max-width: 520px) {
+      .container { width: min(100% - 26px, 1120px); }
+      .hero h1 { font-size: clamp(2.6rem, 12vw, 3.7rem); }
+      .hero-photo { min-height: 240px; }
+      .highlights { grid-template-columns: 1fr; gap: 8px; }
+      .section { padding: 44px 0 50px; }
+      .filter-panel { grid-template-columns: 1fr; }
+      .search-wrap { grid-column: auto; }
+      .vehicle-grid { grid-template-columns: 1fr; }
+      .vehicle-photo { height: 195px; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="Monero Rent a Car, inicio">
+        <span class="brand-mark">M</span>
+        <span>
+          <span class="brand-name">MONERO</span>
+          <span class="brand-caption">RENT A CAR · RD</span>
+        </span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" type="button"
+              aria-label="Abrir menú" aria-expanded="false" aria-controls="siteNav">
+        <span class="menu-lines"></span>
+      </button>
+
+      <nav class="nav" id="siteNav" aria-label="Navegación principal">
+        <a href="#flota">Vehículos</a>
+        <a href="#como-alquilar">Cómo alquilar</a>
+        <a href="#informacion">Información</a>
+        <a class="nav-cta" href="#flota">Explorar flota →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow"><i class="eyebrow-dot"></i> República Dominicana</span>
+          <h1>Tu viaje empieza con el <span>vehículo ideal.</span></h1>
+          <p>
+            Explora modelos Hyundai y Kia de referencia para tus recorridos.
+            Busca el tipo de vehículo que necesitas y consulta su disponibilidad.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button button-red" href="#flota">Ver vehículos <span>→</span></a>
+            <a class="button button-outline" href="#como-alquilar">Cómo funciona</a>
+          </div>
+
+          <p class="hero-note">Las fotografías son orientativas y podrían no mostrar el modelo exacto.</p>
+        </div>
+
+        <div class="hero-photo">
+          <img
+            src="https://loremflickr.com/1200/800/car,suv?lock=91"
+            alt="Fotografía de referencia de un vehículo SUV"
+            fetchpriority="high">
+          <span class="hero-tag">MONERO RENT A CAR</span>
+          <div class="hero-caption">
+            <small>LISTO PARA TU PRÓXIMA RUTA</small>
+            <h2>Elige cómo viajar.</h2>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container highlights" aria-label="Información de la flota">
+      <div class="highlight">
+        <span class="highlight-icon">🚙</span>
+        <div><strong>Hyundai y Kia</strong><span>Modelos de referencia</span></div>
+      </div>
+      <div class="highlight">
+        <span class="highlight-icon">⌕</span>
+        <div><strong>Encuentra tu modelo</strong><span>Filtra por marca o categoría</span></div>
+      </div>
+      <div class="highlight">
+        <span class="highlight-icon">✓</span>
+        <div><strong>Consulta antes de reservar</strong><span>Confirma todos los detalles</span></div>
+      </div>
+    </section>
+
+    <section class="section section-bordered" id="flota">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow"><i class="eyebrow-dot"></i> Catálogo de vehículos</span>
+            <h2>Encuentra el modelo para tu ruta.</h2>
+          </div>
+          <p>Elige una marca o categoría, o escribe el nombre del modelo en el buscador.</p>
+        </div>
+
+        <div class="filter-panel">
+          <div class="filter-group">
+            <label>Marca</label>
+            <div class="chips" role="group" aria-label="Filtrar por marca">
+              <button class="filter-chip active" type="button" data-brand-filter="all" aria-pressed="true">Todas</button>
+              <button class="filter-chip" type="button" data-brand-filter="hyundai" aria-pressed="false">Hyundai</button>
+              <button class="filter-chip" type="button" data-brand-filter="kia" aria-pressed="false">Kia</button>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label>Tipo de vehículo</label>
+            <div class="chips" role="group" aria-label="Filtrar por tipo">
+              <button class="filter-chip active" type="button" data-type-filter="all" aria-pressed="true">Todos</button>
+              <button class="filter-chip" type="button" data-type-filter="suv" aria-pressed="false">SUV</button>
+              <button class="filter-chip" type="button" data-type-filter="sedan" aria-pressed="false">Sedán</button>
+              <button class="filter-chip" type="button" data-type-filter="minivan" aria-pressed="false">Miniván</button>
+            </div>
+          </div>
+
+          <div class="search-wrap">
+            <label class="search-label" for="searchInput">Buscar modelo</label>
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="10.8" cy="10.8" r="6.8"></circle>
+                <path d="m16 16 5 5"></path>
+              </svg>
+              <input id="searchInput" type="search" placeholder="Ej.: Tucson, Sportage…">
+            </div>
+          </div>
+        </div>
+
+        <p class="result-count" id="resultCount" aria-live="polite"></p>
+        <div class="vehicle-grid" id="vehicleGrid"></div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          No encontramos modelos con esos filtros. Prueba otra búsqueda.
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-bordered" id="como-alquilar">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow"><i class="eyebrow-dot"></i> Antes de reservar</span>
+            <h2>Confirma los detalles de tu alquiler.</h2>
+          </div>
+          <p>Las condiciones pueden variar según las fechas y el vehículo.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-number">01 / ELIGE</span>
+            <h3>Busca un modelo</h3>
+            <p>Usa los filtros para encontrar la marca y el tipo de vehículo que te interesan.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-number">02 / CONSULTA</span>
+            <h3>Pregunta por disponibilidad</h3>
+            <p>Confirma si el vehículo está disponible en las fechas de tu viaje.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-number">03 / REVISA</span>
+            <h3>Lee las condiciones</h3>
+            <p>Consulta tarifas, requisitos, depósito, cobertura y posibles cargos adicionales.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-bordered" id="informacion">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow"><i class="eyebrow-dot"></i> Nota importante</span>
+            <h2>Información de referencia.</h2>
+          </div>
+        </div>
+
+        <div class="notice">
+          Los vehículos y las fotografías de esta página son ilustrativos; no garantizan que esos modelos estén en la flota ni disponibles para alquiler. Algunas imágenes se obtienen de un servicio externo y pueden mostrar otra versión o generación. Confirma directamente con Monero Rent a Car los vehículos disponibles, las tarifas y las condiciones de reserva.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span><strong>MONERO RENT A CAR</strong> · República Dominicana</span>
+      <span>Catálogo informativo · Fotos de referencia</span>
+    </div>
+  </footer>
+
+  <div class="modal" id="vehicleModal" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeModal" type="button" aria-label="Cerrar">×</button>
+      <span class="modal-brand" id="modalBrand"></span>
+      <h2 id="modalTitle"></h2>
+      <span class="modal-type" id="modalType"></span>
+      <p class="modal-description" id="modalDescription"></p>
+      <p class="modal-note">Confirma con Monero Rent a Car la disponibilidad, tarifa y condiciones de este vehículo.</p>
+    </section>
+  </div>
+
+  <script>
+    "use strict";
+
+    const vehicles = [
+      {
+        id: "hyundai-tucson",
+        brand: "Hyundai",
+        brandKey: "hyundai",
+        model: "Tucson",
+        type: "SUV",
+        typeKey: "suv",
+        tags: "hyundai,tucson",
+        description: "SUV versátil para recorridos urbanos y escapadas."
+      },
+      {
+        id: "hyundai-santa-fe",
+        brand: "Hyundai",
+        brandKey: "hyundai",
+        model: "Santa Fe",
+        type: "SUV",
+        typeKey: "suv",
+        tags: "hyundai,santafe",
+        description: "Una SUV para viajar con comodidad y espacio."
+      },
+      {
+        id: "hyundai-creta",
+        brand: "Hyundai",
+        brandKey: "hyundai",
+        model: "Creta",
+        type: "SUV",
+        typeKey: "suv",
+        tags: "hyundai,creta",
+        description: "SUV compacta para moverte por la ciudad."
+      },
+      {
+        id: "hyundai-elantra",
+        brand: "Hyundai",
+        brandKey: "hyundai",
+        model: "Elantra",
+        type: "Sedán",
+        typeKey: "sedan",
+        tags: "hyundai,elantra",
+        description: "Sedán para tus recorridos diarios y viajes."
+      },
+      {
+        id: "kia-sportage",
+        brand: "Kia",
+        brandKey: "kia",
+        model: "Sportage",
+        type: "SUV",
+        typeKey: "suv",
+        tags: "kia,sportage",
+        description: "SUV Kia para la ciudad o la carretera."
+      },
+      {
+        id: "kia-sorento",
+        brand: "Kia",
+        brandKey: "kia",
+        model: "Sorento",
+        type: "SUV",
+        typeKey: "suv",
+        tags: "kia,sorento",
+        description: "SUV espaciosa para distintos tipos de recorrido."
+      },
+      {
+        id: "kia-seltos",
+        brand: "Kia",
+        brandKey: "kia",
+        model: "Seltos",
+        type: "SUV",
+        typeKey: "suv",
+        tags: "kia,seltos",
+        description: "SUV compacta para explorar a tu propio ritmo."
+      },
+      {
+        id: "kia-k5",
+        brand: "Kia",
+        brandKey: "kia",
+        model: "K5",
+        type: "Sedán",
+        typeKey: "sedan",
+        tags: "kia,sedan",
+        description: "Sedán Kia para recorrer la ciudad y carretera."
+      },
+      {
+        id: "kia-carnival",
+        brand: "Kia",
+        brandKey: "kia",
+        model: "Carnival",
+        type: "Miniván",
+        typeKey: "minivan",
+        tags: "kia,minivan",
+        description: "Miniván para viajes con más pasajeros."
+      }
+    ];
+
+    const vehicleGrid = document.getElementById("vehicleGrid");
+    const searchInput = document.getElementById("searchInput");
+    const resultCount = document.getElementById("resultCount");
+    const emptyState = document.getElementById("emptyState");
+
+    let activeBrand = "all";
+    let activeType = "all";
+
+    function normalizeText(text) {
+      return String(text)
+        .toLocaleLowerCase("es")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function imageUrl(vehicle, index) {
+      return `https://loremflickr.com/960/640/${vehicle.tags}?lock=${index + 31}`;
+    }
+
+    function cardMarkup(vehicle, index) {
+      const photo = imageUrl(vehicle, index);
+
+      return `
+        <article class="vehicle-card">
+          <div class="vehicle-photo">
+            <img src="${photo}"
+                 alt="Foto de referencia de ${vehicle.brand} ${vehicle.model}; podría no ser la versión exacta"
+                 loading="lazy">
+            <div class="photo-tag">
+              <span>${vehicle.brand.toUpperCase()}</span>
+              <span>Foto de referencia</span>
+            </div>
+          </div>
+          <div class="vehicle-info">
+            <span class="vehicle-brand">${vehicle.brand}</span>
+            <h3>${vehicle.model}</h3>
+            <p>${vehicle.description}</p>
+            <div class="vehicle-bottom">
+              <span class="vehicle-type">${vehicle.type}</span>
+              <button class="details-button" type="button" data-details="${vehicle.id}">
+                Ver detalles →
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function updateCatalog() {
+      const query = normalizeText(searchInput.value.trim());
+
+      const filtered = vehicles.filter(vehicle => {
+        const matchesBrand =
+          activeBrand === "all" || vehicle.brandKey === activeBrand;
+
+        const matchesType =
+          activeType === "all" || vehicle.typeKey === activeType;
+
+        const searchable = normalizeText(
+          `${vehicle.brand} ${vehicle.model} ${vehicle.type} ${vehicle.description}`
+        );
+
+        return matchesBrand && matchesType && (!query || searchable.includes(query));
+      });
+
+      vehicleGrid.innerHTML = filtered
+        .map(vehicle => cardMarkup(vehicle, vehicles.indexOf(vehicle)))
+        .join("");
+
+      emptyState.hidden = filtered.length > 0;
+      resultCount.textContent =
+        `Mostrando ${filtered.length} vehículo${filtered.length === 1 ? "" : "s"}`;
+
+      vehicleGrid.querySelectorAll("img").forEach(image => {
+        image.addEventListener("error", () => {
+          image.style.display = "none";
+        }, { once: true });
+      });
+    }
+
+    document.querySelectorAll("[data-brand-filter]").forEach(button => {
+      button.addEventListener("click", () => {
+        activeBrand = button.dataset.brandFilter;
+
+        document.querySelectorAll("[data-brand-filter]").forEach(item => {
+          const selected = item === button;
+          item.classList.toggle("active", selected);
+          item.setAttribute("aria-pressed", String(selected));
+        });
+
+        updateCatalog();
+      });
+    });
+
+    document.querySelectorAll("[data-type-filter]").forEach(button => {
+      button.addEventListener("click", () => {
+        activeType = button.dataset.typeFilter;
+
+        document.querySelectorAll("[data-type-filter]").forEach(item => {
+          const selected = item === button;
+          item.classList.toggle("active", selected);
+          item.setAttribute("aria-pressed", String(selected));
+        });
+
+        updateCatalog();
+      });
+    });
+
+    searchInput.addEventListener("input", updateCatalog);
+
+    const modal = document.getElementById("vehicleModal");
+    const closeModalButton = document.getElementById("closeModal");
+    let previousFocus = null;
+
+    function openModal(vehicleId) {
+      const vehicle = vehicles.find(item => item.id === vehicleId);
+      if (!vehicle) return;
+
+      previousFocus = document.activeElement;
+      document.getElementById("modalBrand").textContent = vehicle.brand;
+      document.getElementById("modalTitle").textContent =
+        `${vehicle.brand} ${vehicle.model}`;
+      document.getElementById("modalType").textContent = vehicle.type;
+      document.getElementById("modalDescription").textContent = vehicle.description;
+
+      modal.hidden = false;
+      document.body.classList.add("modal-open");
+      closeModalButton.focus();
+    }
+
+    function closeModal() {
+      modal.hidden = true;
+      document.body.classList.remove("modal-open");
+      if (previousFocus) previousFocus.focus();
+    }
+
+    vehicleGrid.addEventListener("click", event => {
+      const button = event.target.closest("[data-details]");
+      if (button) openModal(button.dataset.details);
+    });
+
+    closeModalButton.addEventListener("click", closeModal);
+
+    modal.addEventListener("click", event => {
+      if (event.target.hasAttribute("data-close-modal")) closeModal();
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !modal.hidden) closeModal();
+    });
+
+    const menuToggle = document.getElementById("menuToggle");
+    const siteNav = document.getElementById("siteNav");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Abrir menú" : "Cerrar menú");
+      siteNav.classList.toggle("open", !isOpen);
+    });
+
+    siteNav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        siteNav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Abrir menú");
+      });
+    });
+
+    document.querySelectorAll("img").forEach(image => {
+      image.addEventListener("error", () => {
+        image.style.display = "none";
+      }, { once: true });
+    });
+
+    updateCatalog();
+  </script>
+</body>
+</html>
