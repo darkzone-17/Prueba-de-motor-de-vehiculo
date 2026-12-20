@@ -1,1249 +1,2426 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090909">
-  <meta name="description" content="Explora vehículos Hyundai y Kia de referencia en Monero Rent a Car.">
-  <title>Monero Rent a Car | Flota</title>
-
-  <style>
-    :root {
-      --black: #090909;
-      --surface: #151515;
-      --surface-light: #1d1d1d;
-      --red: #e52735;
-      --red-light: #ff5964;
-      --text: #f5f5f5;
-      --muted: #a4a4a4;
-      --line: #303030;
-    }
-
-    * { box-sizing: border-box; }
-    [hidden] { display: none !important; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      background: var(--black);
-      color: var(--text);
-      font: 15px/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
-
-    body.modal-open { overflow: hidden; }
-    a { color: inherit; text-decoration: none; }
-    button, input { font: inherit; }
-
-    .container {
-      width: min(1120px, calc(100% - 36px));
-      margin: auto;
-    }
-
-    .header {
-      position: sticky;
-      z-index: 20;
-      top: 0;
-      border-bottom: 1px solid #ffffff12;
-      background: #090909ed;
-      backdrop-filter: blur(14px);
-    }
-
-    .header-inner {
-      position: relative;
-      display: flex;
-      min-height: 70px;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-mark {
-      display: grid;
-      width: 40px;
-      height: 40px;
-      place-items: center;
-      border-radius: 12px;
-      background: var(--red);
-      color: white;
-      font-size: 21px;
-      font-weight: 950;
-    }
-
-    .brand-name {
-      display: block;
-      font-size: 14px;
-      font-weight: 900;
-      letter-spacing: .14em;
-      line-height: 1.1;
-    }
-
-    .brand-caption {
-      display: block;
-      margin-top: 4px;
-      color: var(--muted);
-      font-size: 9px;
-      letter-spacing: .2em;
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      gap: 25px;
-    }
-
-    .nav a {
-      color: #d0d0d0;
-      font-size: 12px;
-    }
-
-    .nav a:hover { color: var(--red-light); }
-
-    .nav .nav-cta {
-      padding: 10px 14px;
-      border-radius: 10px;
-      background: var(--red);
-      color: white;
-      font-weight: 800;
-    }
-
-    .menu-toggle {
-      display: none;
-      width: 40px;
-      height: 40px;
-      place-items: center;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: var(--surface);
-      color: white;
-      cursor: pointer;
-    }
-
-    .menu-lines,
-    .menu-lines::before,
-    .menu-lines::after {
-      display: block;
-      width: 17px;
-      height: 2px;
-      border-radius: 3px;
-      background: white;
-    }
-
-    .menu-lines { position: relative; }
-    .menu-lines::before,
-    .menu-lines::after {
-      position: absolute;
-      left: 0;
-      content: "";
-    }
-    .menu-lines::before { top: -6px; }
-    .menu-lines::after { top: 6px; }
-
-    .hero {
-      overflow: hidden;
-      background:
-        radial-gradient(ellipse at 12% 8%, #e527352b, transparent 36%),
-        linear-gradient(120deg, #161616, #090909);
-    }
-
-    .hero-inner {
-      display: grid;
-      grid-template-columns: 1fr .95fr;
-      align-items: center;
-      gap: 48px;
-      padding-top: 58px;
-      padding-bottom: 58px;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: #ff7079;
-      font-size: 10px;
-      font-weight: 900;
-      letter-spacing: .15em;
-      text-transform: uppercase;
-    }
-
-    .eyebrow-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--red-light);
-      box-shadow: 0 0 12px #ff5964a0;
-    }
-
-    .hero h1 {
-      max-width: 600px;
-      margin: 17px 0 15px;
-      font-size: clamp(2.7rem, 5.5vw, 4.6rem);
-      letter-spacing: -.065em;
-      line-height: .99;
-    }
-
-    .hero h1 span { color: var(--red-light); }
-
-    .hero-copy > p {
-      max-width: 470px;
-      margin: 0;
-      color: #bcbcbc;
-      font-size: 14px;
-      line-height: 1.8;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 24px;
-    }
-
-    .button {
-      display: inline-flex;
-      min-height: 44px;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      padding: 0 16px;
-      border: 1px solid transparent;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 850;
-      transition: transform .2s, background .2s;
-    }
-
-    .button:hover { transform: translateY(-2px); }
-
-    .button-red {
-      background: var(--red);
-      color: white;
-    }
-
-    .button-red:hover,
-    .nav .nav-cta:hover { background: #bd1e2a; }
-
-    .button-outline {
-      border-color: #ffffff36;
-      background: #ffffff08;
-      color: white;
-    }
-
-    .hero-note {
-      margin-top: 16px;
-      color: #999;
-      font-size: 10px;
-    }
-
-    .hero-photo {
-      position: relative;
-      min-height: 350px;
-      overflow: hidden;
-      border: 1px solid #ffffff2b;
-      border-radius: 22px;
-      background: linear-gradient(145deg, #383838, #161616);
-      box-shadow: 0 22px 55px #0009;
-    }
-
-    .hero-photo img {
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      inset: 0;
-      object-fit: cover;
-    }
-
-    .hero-photo::after {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, #0001 35%, #000c);
-      content: "";
-      pointer-events: none;
-    }
-
-    .hero-tag, .hero-caption { position: absolute; z-index: 1; }
-
-    .hero-tag {
-      top: 15px;
-      left: 15px;
-      padding: 7px 10px;
-      border: 1px solid #ffffff45;
-      border-radius: 20px;
-      background: #111a;
-      color: white;
-      font-size: 9px;
-      font-weight: 800;
-      letter-spacing: .1em;
-    }
-
-    .hero-caption {
-      right: 20px;
-      bottom: 19px;
-      left: 20px;
-    }
-
-    .hero-caption small {
-      color: #ff737c;
-      font-size: 9px;
-      font-weight: 900;
-      letter-spacing: .14em;
-    }
-
-    .hero-caption h2 {
-      margin: 4px 0 0;
-      font-size: 27px;
-      letter-spacing: -.04em;
-    }
-
-    .highlights {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 11px;
-      padding-top: 20px;
-      padding-bottom: 48px;
-    }
-
-    .highlight {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      padding: 13px;
-      border: 1px solid var(--line);
-      border-radius: 13px;
-      background: var(--surface);
-    }
-
-    .highlight-icon {
-      display: grid;
-      width: 36px;
-      height: 36px;
-      flex: 0 0 36px;
-      place-items: center;
-      border-radius: 10px;
-      background: #e527351b;
-      color: #ff6973;
-      font-size: 17px;
-    }
-
-    .highlight strong { display: block; font-size: 11px; }
-    .highlight span:last-child { color: var(--muted); font-size: 10px; }
-
-    .section {
-      padding: 58px 0 66px;
-      scroll-margin-top: 80px;
-    }
-
-    .section-bordered { border-top: 1px solid #ffffff12; }
-
-    .section-heading {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 20px;
-      margin-bottom: 21px;
-    }
-
-    .section-heading h2 {
-      margin: 7px 0 0;
-      font-size: clamp(1.8rem, 4vw, 2.55rem);
-      letter-spacing: -.055em;
-      line-height: 1.08;
-    }
-
-    .section-heading > p {
-      max-width: 360px;
-      margin: 0;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .filter-panel {
-      display: grid;
-      grid-template-columns: 1fr 1.2fr minmax(200px, .9fr);
-      gap: 14px;
-      align-items: end;
-      margin: 19px 0 12px;
-      padding: 14px;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      background: var(--surface);
-    }
-
-    .filter-group label,
-    .search-label {
-      display: block;
-      margin-bottom: 7px;
-      color: #c6c6c6;
-      font-size: 9px;
-      font-weight: 850;
-      letter-spacing: .09em;
-      text-transform: uppercase;
-    }
-
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-
-    .filter-chip {
-      min-height: 31px;
-      padding: 0 10px;
-      border: 1px solid #383838;
-      border-radius: 18px;
-      background: #111;
-      color: #c6c6c6;
-      font-size: 10px;
-      cursor: pointer;
-      transition: .2s;
-    }
-
-    .filter-chip:hover,
-    .filter-chip.active {
-      border-color: var(--red);
-      background: var(--red);
-      color: white;
-    }
-
-    .search-box {
-      display: flex;
-      min-height: 36px;
-      align-items: center;
-      gap: 8px;
-      padding: 0 10px;
-      border: 1px solid #383838;
-      border-radius: 9px;
-      background: #101010;
-      color: #999;
-    }
-
-    .search-box svg {
-      width: 16px;
-      height: 16px;
-      flex: 0 0 auto;
-      fill: none;
-      stroke: currentColor;
-      stroke-linecap: round;
-      stroke-width: 2;
-    }
-
-    .search-box input {
-      width: 100%;
-      min-width: 0;
-      border: 0;
-      outline: 0;
-      background: transparent;
-      color: white;
-      font-size: 11px;
-    }
-
-    .search-box input::placeholder { color: #8a8a8a; }
-
-    .result-count {
-      min-height: 18px;
-      margin: 0 0 10px;
-      color: var(--muted);
-      font-size: 10px;
-    }
-
-    .vehicle-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .vehicle-card {
-      min-width: 0;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: 15px;
-      background: var(--surface);
-      transition: transform .2s, border-color .2s;
-    }
-
-    .vehicle-card:hover {
-      transform: translateY(-4px);
-      border-color: #5a3436;
-    }
-
-    .vehicle-photo {
-      position: relative;
-      height: 170px;
-      overflow: hidden;
-      background:
-        radial-gradient(ellipse at 50% 35%, #80252b, transparent 48%),
-        linear-gradient(140deg, #333, #171717);
-    }
-
-    .vehicle-photo img {
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      inset: 0;
-      object-fit: cover;
-      transition: transform .35s;
-    }
-
-    .vehicle-card:hover .vehicle-photo img { transform: scale(1.04); }
-
-    .vehicle-photo::after {
-      position: absolute;
-      inset: 45% 0 0;
-      background: linear-gradient(transparent, #000b);
-      content: "";
-      pointer-events: none;
-    }
-
-    .photo-tag {
-      position: absolute;
-      z-index: 1;
-      right: 10px;
-      bottom: 10px;
-      left: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 7px;
-      color: white;
-      font-size: 9px;
-      font-weight: 900;
-      letter-spacing: .1em;
-    }
-
-    .photo-tag span:last-child {
-      padding: 4px 7px;
-      border: 1px solid #ffffff4a;
-      border-radius: 15px;
-      background: #111b;
-      font-size: 8px;
-      font-weight: 600;
-      letter-spacing: 0;
-    }
-
-    .vehicle-info { padding: 13px; }
-
-    .vehicle-brand {
-      color: #ff6671;
-      font-size: 9px;
-      font-weight: 900;
-      letter-spacing: .15em;
-      text-transform: uppercase;
-    }
-
-    .vehicle-info h3 {
-      margin: 3px 0;
-      font-size: 19px;
-      letter-spacing: -.035em;
-    }
-
-    .vehicle-info p {
-      min-height: 36px;
-      margin: 0;
-      color: var(--muted);
-      font-size: 10px;
-      line-height: 1.6;
-    }
-
-    .vehicle-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: 11px;
-      padding-top: 10px;
-      border-top: 1px solid #303030;
-    }
-
-    .vehicle-type { color: #aaa; font-size: 10px; }
-
-    .details-button {
-      padding: 5px 0 5px 7px;
-      border: 0;
-      background: transparent;
-      color: #ff6973;
-      font-size: 10px;
-      font-weight: 850;
-      cursor: pointer;
-    }
-
-    .details-button:hover { color: white; }
-
-    .empty-state {
-      margin-top: 12px;
-      padding: 28px 15px;
-      border: 1px dashed #454545;
-      border-radius: 13px;
-      color: var(--muted);
-      text-align: center;
-    }
-
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-top: 22px;
-    }
-
-    .step-card {
-      padding: 17px;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      background: var(--surface);
-    }
-
-    .step-number {
-      color: #ff6872;
-      font-size: 10px;
-      font-weight: 900;
-      letter-spacing: .13em;
-    }
-
-    .step-card h3 { margin: 8px 0 5px; font-size: 14px; }
-    .step-card p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
-
-    .notice {
-      padding: 14px 15px;
-      border: 1px solid #38272a;
-      border-radius: 11px;
-      background: #1a1112;
-      color: #c4b6b7;
-      font-size: 10px;
-      line-height: 1.7;
-    }
-
-    .footer {
-      padding: 22px 0;
-      border-top: 1px solid #ffffff12;
-      background: #050505;
-      color: #aaa;
-      font-size: 10px;
-    }
-
-    .footer-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 15px;
-    }
-
-    .footer strong { color: #ff626d; letter-spacing: .1em; }
-
-    .modal {
-      position: fixed;
-      z-index: 50;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      padding: 16px;
-    }
-
-    .modal-backdrop {
-      position: absolute;
-      inset: 0;
-      background: #000d;
-      backdrop-filter: blur(5px);
-    }
-
-    .modal-card {
-      position: relative;
-      z-index: 1;
-      width: min(100%, 420px);
-      padding: 22px;
-      border: 1px solid #484848;
-      border-radius: 17px;
-      background: #171717;
-      box-shadow: 0 24px 70px #000b;
-    }
-
-    .modal-close {
-      position: absolute;
-      top: 11px;
-      right: 11px;
-      display: grid;
-      width: 34px;
-      height: 34px;
-      place-items: center;
-      border: 1px solid #393939;
-      border-radius: 50%;
-      background: #222;
-      color: white;
-      font-size: 20px;
-      cursor: pointer;
-    }
-
-    .modal-brand {
-      color: #ff6973;
-      font-size: 10px;
-      font-weight: 900;
-      letter-spacing: .15em;
-    }
-
-    .modal-card h2 {
-      margin: 6px 38px 3px 0;
-      font-size: 26px;
-      letter-spacing: -.04em;
-    }
-
-    .modal-type {
-      display: inline-block;
-      margin-top: 5px;
-      padding: 5px 9px;
-      border-radius: 15px;
-      background: #e5273525;
-      color: #ff8b92;
-      font-size: 10px;
-      font-weight: 800;
-    }
-
-    .modal-description {
-      margin: 14px 0 8px;
-      color: #c0c0c0;
-      font-size: 12px;
-      line-height: 1.7;
-    }
-
-    .modal-note {
-      margin: 10px 0 0;
-      color: #999;
-      font-size: 10px;
-      line-height: 1.6;
-    }
-
-    @media (max-width: 850px) {
-      .hero-inner { gap: 28px; }
-      .hero-photo { min-height: 310px; }
-      .vehicle-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .filter-panel { grid-template-columns: 1fr 1fr; }
-      .search-wrap { grid-column: 1 / -1; }
-    }
-
-    @media (max-width: 680px) {
-      .header-inner { min-height: 64px; }
-      .menu-toggle { display: grid; }
-
-      .nav {
-        position: absolute;
-        top: calc(100% + 7px);
-        right: 0;
-        left: 0;
-        display: none;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-        padding: 8px;
-        border: 1px solid var(--line);
-        border-radius: 13px;
-        background: #151515;
-        box-shadow: 0 16px 35px #0009;
-      }
-
-      .nav.open { display: flex; }
-      .nav a { padding: 11px; border-radius: 8px; }
-      .nav .nav-cta { margin-top: 4px; text-align: center; }
-
-      .hero-inner {
-        grid-template-columns: 1fr;
-        gap: 23px;
-        padding-top: 40px;
-        padding-bottom: 32px;
-      }
-
-      .hero-photo { min-height: 275px; }
-      .section-heading { align-items: flex-start; flex-direction: column; }
-    }
-
-    @media (max-width: 520px) {
-      .container { width: min(100% - 26px, 1120px); }
-      .hero h1 { font-size: clamp(2.6rem, 12vw, 3.7rem); }
-      .hero-photo { min-height: 240px; }
-      .highlights { grid-template-columns: 1fr; gap: 8px; }
-      .section { padding: 44px 0 50px; }
-      .filter-panel { grid-template-columns: 1fr; }
-      .search-wrap { grid-column: auto; }
-      .vehicle-grid { grid-template-columns: 1fr; }
-      .vehicle-photo { height: 195px; }
-      .steps-grid { grid-template-columns: 1fr; }
-      .footer-inner { align-items: flex-start; flex-direction: column; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: .01ms !important; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+
+<title>Monero Rent a Car | República Dominicana</title>
+
+<style>
+
+:root{
+  --red:#e50920;
+  --lightred:#ff3548;
+  --black:#080808;
+  --card:#151515;
+  --gray:#a6a6a6;
+  --border:#292929;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--black);
+  color:white;
+  overflow-x:hidden;
+  line-height:1.5;
+}
+
+button,input,select{
+  font:inherit;
+}
+
+button{
+  cursor:pointer;
+}
+
+a{
+  text-decoration:none;
+  color:inherit;
+}
+
+[hidden]{
+  display:none!important;
+}
+
+.container{
+  width: min(1200px,92%);
+  margin:auto;
+}
+
+/* ENCABEZADO */
+
+header{
+  position:sticky;
+  top:0;
+  background:rgba(8,8,8,.96);
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid #292929;
+  z-index:100;
+}
+
+.navbar{
+  min-height:78px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.logo-icon{
+  width:48px;
+  height:48px;
+  background:linear-gradient(135deg,#ff263c,#a00010);
+  display:grid;
+  place-items:center;
+  border-radius:12px;
+  font-size:31px;
+  font-weight:1000;
+  font-style:italic;
+  box-shadow:0 0 25px #e5092033;
+}
+
+.logo-name{
+  font-size:23px;
+  font-weight:900;
+  font-style:italic;
+  letter-spacing:1px;
+  line-height:1;
+}
+
+.logo-sub{
+  color:var(--lightred);
+  letter-spacing:4px;
+  font-size:10px;
+  font-weight:bold;
+  margin-top:6px;
+}
+
+nav{
+  display:flex;
+  align-items:center;
+  gap:30px;
+}
+
+nav a{
+  color:#ccc;
+  font-size:14px;
+  transition:.3s;
+}
+
+nav a:hover{
+  color:var(--lightred);
+}
+
+.favorite-nav{
+  color:white;
+  padding:11px 17px;
+  background:#181818;
+  border:1px solid #383838;
+  border-radius:9px;
+}
+
+.favorite-nav.active{
+  background:var(--red);
+  border-color:var(--red);
+}
+
+/* PORTADA */
+
+.hero{
+  min-height:570px;
+  display:flex;
+  align-items:center;
+  background:
+    radial-gradient(ellipse at 80% 45%,#65071455,transparent 54%),
+    linear-gradient(115deg,#080808,#121212);
+  overflow:hidden;
+}
+
+.hero-content{
+  display:grid;
+  grid-template-columns:1fr 1.15fr;
+  align-items:center;
+  gap:25px;
+  padding:65px 0;
+}
+
+.label{
+  display:inline-flex;
+  gap:8px;
+  align-items:center;
+  color:var(--lightred);
+  font-size:11px;
+  letter-spacing:2px;
+  font-weight:bold;
+  text-transform:uppercase;
+}
+
+.label::before{
+  content:"";
+  width:22px;
+  height:3px;
+  background:var(--red);
+}
+
+.hero h1{
+  font-size:clamp(45px,5.5vw,79px);
+  line-height:1.03;
+  margin:22px 0;
+  letter-spacing:-3px;
+  font-weight:900;
+}
+
+.hero h1 span{
+  color:var(--lightred);
+}
+
+.hero p{
+  color:#b2b2b2;
+  max-width:470px;
+  font-size:16px;
+  line-height:1.8;
+}
+
+.hero-buttons{
+  display:flex;
+  gap:14px;
+  margin-top:30px;
+  flex-wrap:wrap;
+}
+
+.primary-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  background:linear-gradient(135deg,#ef1027,#bc0013);
+  color:white;
+  padding:15px 23px;
+  border-radius:9px;
+  font-weight:bold;
+  border:none;
+  transition:.3s;
+}
+
+.primary-btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 10px 30px #e5092040;
+}
+
+.secondary-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background:#181818;
+  border:1px solid #383838;
+  color:white;
+  padding:15px 23px;
+  border-radius:9px;
+  transition:.3s;
+}
+
+.secondary-btn:hover{
+  background:#292929;
+}
+
+.hero-vehicle{
+  position:relative;
+  min-width:0;
+}
+
+.hero-vehicle svg{
+  width:100%;
+  display:block;
+  filter:drop-shadow(0 28px 20px #0008);
+}
+
+.hero-vehicle img{
+  width:100%;
+  max-height:420px;
+  object-fit:contain;
+  border-radius:20px;
+}
+
+.featured-name{
+  text-align:center;
+  color:#eee;
+  letter-spacing:4px;
+  font-weight:bold;
+  font-size:14px;
+}
+
+.featured-note{
+  text-align:center;
+  font-size:11px;
+  color:#999;
+  margin-top:6px;
+}
+
+/* INFORMACIÓN */
+
+.features{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  padding:35px 0;
+}
+
+.feature{
+  padding:23px;
+  display:flex;
+  gap:15px;
+  align-items:center;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:linear-gradient(140deg,#191919,#101010);
+}
+
+.feature-icon{
+  width:48px;
+  height:48px;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  border-radius:12px;
+  color:#ff4558;
+  background:#e5092018;
+  font-size:24px;
+  font-weight:bold;
+}
+
+.feature h3{
+  font-size:15px;
+}
+
+.feature p{
+  font-size:13px;
+  color:#aaa;
+  margin-top:4px;
+}
+
+/* CATÁLOGO */
+
+.catalog{
+  padding:60px 0;
+  scroll-margin-top:80px;
+}
+
+.section-title{
+  margin:12px 0;
+  font-size:clamp(30px,4vw,48px);
+  letter-spacing:-1.5px;
+  line-height:1.1;
+}
+
+.red{
+  color:var(--lightred);
+}
+
+.subtitle{
+  color:#aaa;
+  font-size:15px;
+}
+
+.filters{
+  display:grid;
+  grid-template-columns:1fr 1fr 1.3fr;
+  gap:18px;
+  margin:30px 0 20px;
+  border:1px solid var(--border);
+  background:#121212;
+  padding:20px;
+  border-radius:15px;
+}
+
+.filter-group label{
+  display:block;
+  margin-bottom:9px;
+  font-size:11px;
+  color:#aaa;
+  text-transform:uppercase;
+  letter-spacing:1.5px;
+  font-weight:bold;
+}
+
+select,input{
+  background:#090909;
+  color:white;
+  border:1px solid #363636;
+  padding:13px;
+  border-radius:9px;
+  width:100%;
+  min-width:0;
+  outline:none;
+}
+
+select:focus,input:focus{
+  border-color:var(--red);
+}
+
+.catalog-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:20px;
+}
+
+#resultCount{
+  font-size:13px;
+  color:#aaa;
+}
+
+.reset{
+  border:none;
+  background:none;
+  color:#ff5363;
+  font-size:13px;
+}
+
+.vehicle-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:22px;
+}
+
+/* TARJETAS */
+
+.vehicle-card{
+  min-width:0;
+  background:var(--card);
+  border:1px solid #292929;
+  border-radius:18px;
+  overflow:hidden;
+  transition:.3s;
+}
+
+.vehicle-card:hover{
+  transform:translateY(-7px);
+  border-color:#b41625;
+  box-shadow:0 14px 35px #0008;
+}
+
+.vehicle-image{
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 58%,#373737,transparent 70%),
+    linear-gradient(180deg,#202020,#101010);
+  aspect-ratio:1.75;
+  display:grid;
+  place-items:center;
+}
+
+.vehicle-image .art{
+  width:100%;
+  height:100%;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+}
+
+.art svg{
+  display:block;
+  width:100%;
+  height:auto;
+  transition:transform .45s;
+}
+
+.art img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+.vehicle-card:hover .art svg{
+  transform:scale(1.07);
+}
+
+.type-badge{
+  position:absolute;
+  top:14px;
+  left:14px;
+  background:#090909bc;
+  border:1px solid #ffffff25;
+  padding:6px 10px;
+  border-radius:7px;
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:1px;
+  z-index:2;
+}
+
+.favorite-btn{
+  position:absolute;
+  right:13px;
+  top:12px;
+  background:#0b0b0bc9;
+  border:1px solid #ffffff30;
+  border-radius:50%;
+  width:37px;
+  height:37px;
+  color:white;
+  font-size:23px;
+  z-index:3;
+  display:grid;
+  place-items:center;
+}
+
+.favorite-btn.saved{
+  background:var(--red);
+  border-color:var(--red);
+}
+
+.image-note{
+  position:absolute;
+  bottom:8px;
+  right:12px;
+  color:#aaa;
+  font-size:9px;
+  background:#0009;
+  border-radius:4px;
+  padding:3px 6px;
+}
+
+.vehicle-body{
+  padding:20px;
+}
+
+.vehicle-brand{
+  color:#ff485a;
+  font-size:11px;
+  letter-spacing:2px;
+  font-weight:bold;
+}
+
+.vehicle-body h3{
+  margin:5px 0 8px;
+  font-size:25px;
+  letter-spacing:-.6px;
+}
+
+.vehicle-body p{
+  font-size:13px;
+  color:#aaa;
+  min-height:42px;
+}
+
+.specs{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin:15px 0;
+}
+
+.spec{
+  background:#222;
+  border:1px solid #303030;
+  color:#ddd;
+  font-size:11px;
+  padding:7px 10px;
+  border-radius:7px;
+}
+
+.card-bottom{
+  border-top:1px solid #303030;
+  margin-top:15px;
+  padding-top:17px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+
+.price{
+  font-size:13px;
+  font-weight:bold;
+}
+
+.price small{
+  display:block;
+  font-weight:normal;
+  color:#999;
+  font-size:11px;
+}
+
+.details-btn{
+  background:#e50920;
+  border:none;
+  color:white;
+  padding:11px 14px;
+  border-radius:8px;
+  font-size:12px;
+  font-weight:bold;
+  transition:.2s;
+}
+
+.details-btn:hover{
+  background:#b80014;
+}
+
+.empty{
+  text-align:center;
+  padding:50px 20px;
+  color:#aaa;
+  border:1px dashed #444;
+  border-radius:15px;
+}
+
+/* SECCIÓN DE ALQUILER */
+
+.steps{
+  padding:75px 0;
+  border-top:1px solid #222;
+  background:#0e0e0e;
+  scroll-margin-top:80px;
+}
+
+.steps-grid{
+  margin-top:35px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.step{
+  background:#171717;
+  border:1px solid #282828;
+  border-radius:16px;
+  padding:27px;
+}
+
+.step-number{
+  font-size:45px;
+  color:#f01c32;
+  font-weight:900;
+  line-height:1;
+}
+
+.step h3{
+  margin:18px 0 10px;
+}
+
+.step p{
+  font-size:14px;
+  color:#aaa;
+  line-height:1.7;
+}
+
+/* INFORMACIÓN ADICIONAL */
+
+.information{
+  padding:65px 0;
+  scroll-margin-top:80px;
+}
+
+.info-box{
+  padding:30px;
+  background:linear-gradient(120deg,#260d10,#141414);
+  border:1px solid #482025;
+  border-radius:18px;
+}
+
+.info-box h2{
+  margin-bottom:14px;
+  font-size:26px;
+}
+
+.info-box p{
+  color:#c1c1c1;
+  font-size:14px;
+  line-height:1.8;
+}
+
+/* VENTANA DE DETALLES */
+
+dialog{
+  margin:auto;
+  background:#151515;
+  color:white;
+  border:1px solid #383838;
+  width:min(500px,92%);
+  max-height:90vh;
+  overflow:auto;
+  border-radius:20px;
+  padding:0;
+}
+
+dialog::backdrop{
+  background:#000d;
+  backdrop-filter:blur(7px);
+}
+
+.modal-top{
+  position:relative;
+  background:radial-gradient(ellipse,#383838,#101010);
+}
+
+.modal-top .art{
+  aspect-ratio:1.8;
+  overflow:hidden;
+  display:grid;
+  place-items:center;
+}
+
+.modal-close{
+  position:absolute;
+  top:15px;
+  right:15px;
+  width:38px;
+  height:38px;
+  display:grid;
+  place-items:center;
+  color:white;
+  font-size:26px;
+  background:#090909c9;
+  border:1px solid #444;
+  border-radius:50%;
+  z-index:5;
+}
+
+.modal-content{
+  padding:25px;
+}
+
+.modal-content h2{
+  margin:5px 0 12px;
+  font-size:30px;
+}
+
+.modal-content p{
+  color:#aaa;
+  font-size:14px;
+  margin-bottom:15px;
+  line-height:1.7;
+}
+
+.modal-row{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  border-bottom:1px solid #303030;
+  padding:12px 0;
+  font-size:14px;
+}
+
+.modal-row span{
+  color:#aaa;
+}
+
+.modal-content .primary-btn{
+  width:100%;
+  margin-top:20px;
+}
+
+/* PIE DE PÁGINA */
+
+footer{
+  border-top:1px solid #262626;
+  padding:35px 0;
+  background:#050505;
+}
+
+.footer-content{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+
+footer p{
+  color:#888;
+  font-size:12px;
+}
+
+/* ADAPTACIÓN A CELULARES */
+
+@media(max-width:950px){
+
+  .vehicle-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .hero-content{
+    grid-template-columns:1fr 1fr;
+  }
+
+  nav{
+    gap:15px;
+  }
+
+}
+
+@media(max-width:760px){
+
+  .hero-content{
+    grid-template-columns:1fr;
+    padding:50px 0 35px;
+  }
+
+  .hero h1{
+    font-size:50px;
+  }
+
+  nav{
+    display:none;
+  }
+
+  .features,.steps-grid{
+    grid-template-columns:1fr;
+  }
+
+  .filters{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .search-group{
+    grid-column:1/-1;
+  }
+
+  .hero{
+    min-height:auto;
+  }
+
+  .navbar{
+    min-height:68px;
+  }
+
+  .logo-name{
+    font-size:19px;
+  }
+
+  .logo-sub{
+    font-size:9px;
+  }
+
+  .favorite-nav{
+    padding:10px;
+    font-size:13px;
+  }
+
+  .footer-content{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+}
+
+@media(max-width:540px){
+
+  .vehicle-grid{
+    grid-template-columns:1fr;
+  }
+
+  .hero h1{
+    font-size:43px;
+    letter-spacing:-2px;
+  }
+
+  .hero p{
+    font-size:15px;
+  }
+
+  .hero-buttons{
+    gap:8px;
+  }
+
+  .primary-btn,.secondary-btn{
+    font-size:13px;
+    padding:14px 16px;
+  }
+
+  .filters{
+    gap:10px;
+    padding:13px;
+  }
+
+  .filter-group select,
+  .filter-group input{
+    font-size:14px;
+  }
+
+  .features{
+    padding:20px 0;
+  }
+
+  .feature{
+    padding:16px;
+  }
+
+  .catalog{
+    padding:40px 0;
+  }
+
+  .logo-icon{
+    width:40px;
+    height:40px;
+    font-size:26px;
+  }
+
+}
+
+@media(prefers-reduced-motion:reduce){
+  *{
+    transition:none!important;
+    scroll-behavior:auto!important;
+  }
+}
+
+</style>
 </head>
 
 <body>
-  <header class="header">
-    <div class="container header-inner">
-      <a class="brand" href="#inicio" aria-label="Monero Rent a Car, inicio">
-        <span class="brand-mark">M</span>
-        <span>
-          <span class="brand-name">MONERO</span>
-          <span class="brand-caption">RENT A CAR · RD</span>
-        </span>
-      </a>
 
-      <button class="menu-toggle" id="menuToggle" type="button"
-              aria-label="Abrir menú" aria-expanded="false" aria-controls="siteNav">
-        <span class="menu-lines"></span>
-      </button>
+<header>
+  <div class="container navbar">
 
-      <nav class="nav" id="siteNav" aria-label="Navegación principal">
-        <a href="#flota">Vehículos</a>
-        <a href="#como-alquilar">Cómo alquilar</a>
-        <a href="#informacion">Información</a>
-        <a class="nav-cta" href="#flota">Explorar flota →</a>
-      </nav>
+    <a href="#inicio" class="logo">
+      <div class="logo-icon">M</div>
+
+      <div>
+        <div class="logo-name">MONERO</div>
+        <div class="logo-sub">RENT A CAR</div>
+      </div>
+    </a>
+
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#flota">Vehículos</a>
+      <a href="#alquiler">Cómo alquilar</a>
+      <a href="#informacion">Información</a>
+    </nav>
+
+    <button class="favorite-nav" id="favoritesToggle"
+      aria-pressed="false">
+      ♡ Favoritos (<span id="favoriteCount">0</span>)
+    </button>
+
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="inicio">
+
+  <div class="container hero-content">
+
+    <div>
+
+      <div class="label">República Dominicana</div>
+
+      <h1>
+        Tu destino.<br>
+        Tu camino.<br>
+        <span>Tu vehículo.</span>
+      </h1>
+
+      <p>
+        Descubre una forma diferente de recorrer
+        República Dominicana. Explora nuestros modelos
+        de referencia y encuentra el vehículo ideal
+        para tu próxima aventura.
+      </p>
+
+      <div class="hero-buttons">
+
+        <a href="#flota" class="primary-btn">
+          Explorar vehículos →
+        </a>
+
+        <a href="#alquiler" class="secondary-btn">
+          Cómo alquilar
+        </a>
+
+      </div>
+
     </div>
-  </header>
 
-  <main>
-    <section class="hero" id="inicio">
-      <div class="container hero-inner">
-        <div class="hero-copy">
-          <span class="eyebrow"><i class="eyebrow-dot"></i> República Dominicana</span>
-          <h1>Tu viaje empieza con el <span>vehículo ideal.</span></h1>
-          <p>
-            Explora modelos Hyundai y Kia de referencia para tus recorridos.
-            Busca el tipo de vehículo que necesitas y consulta su disponibilidad.
-          </p>
+    <div class="hero-vehicle">
 
-          <div class="hero-actions">
-            <a class="button button-red" href="#flota">Ver vehículos <span>→</span></a>
-            <a class="button button-outline" href="#como-alquilar">Cómo funciona</a>
-          </div>
+      <div id="heroCar"></div>
 
-          <p class="hero-note">Las fotografías son orientativas y podrían no mostrar el modelo exacto.</p>
-        </div>
-
-        <div class="hero-photo">
-          <img
-            src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=85"
-            alt="Fotografía de referencia de un vehículo SUV"
-            fetchpriority="high">
-          <span class="hero-tag">MONERO RENT A CAR</span>
-          <div class="hero-caption">
-            <small>LISTO PARA TU PRÓXIMA RUTA</small>
-            <h2>Elige cómo viajar.</h2>
-          </div>
-        </div>
+      <div class="featured-name">
+        HYUNDAI TUCSON
       </div>
-    </section>
 
-    <section class="container highlights" aria-label="Información de la flota">
-      <div class="highlight">
-        <span class="highlight-icon">🚙</span>
-        <div><strong>Hyundai y Kia</strong><span>Modelos de referencia</span></div>
+      <div class="featured-note">
+        Modelo destacado · Imagen de referencia
       </div>
-      <div class="highlight">
-        <span class="highlight-icon">⌕</span>
-        <div><strong>Encuentra tu modelo</strong><span>Filtra por marca o categoría</span></div>
-      </div>
-      <div class="highlight">
-        <span class="highlight-icon">✓</span>
-        <div><strong>Consulta antes de reservar</strong><span>Confirma todos los detalles</span></div>
-      </div>
-    </section>
 
-    <section class="section section-bordered" id="flota">
-      <div class="container">
-        <div class="section-heading">
-          <div>
-            <span class="eyebrow"><i class="eyebrow-dot"></i> Catálogo de vehículos</span>
-            <h2>Encuentra el modelo para tu ruta.</h2>
-          </div>
-          <p>Elige una marca o categoría, o escribe el nombre del modelo en el buscador.</p>
-        </div>
-
-        <div class="filter-panel">
-          <div class="filter-group">
-            <label>Marca</label>
-            <div class="chips" role="group" aria-label="Filtrar por marca">
-              <button class="filter-chip active" type="button" data-brand-filter="all" aria-pressed="true">Todas</button>
-              <button class="filter-chip" type="button" data-brand-filter="hyundai" aria-pressed="false">Hyundai</button>
-              <button class="filter-chip" type="button" data-brand-filter="kia" aria-pressed="false">Kia</button>
-            </div>
-          </div>
-
-          <div class="filter-group">
-            <label>Tipo de vehículo</label>
-            <div class="chips" role="group" aria-label="Filtrar por tipo">
-              <button class="filter-chip active" type="button" data-type-filter="all" aria-pressed="true">Todos</button>
-              <button class="filter-chip" type="button" data-type-filter="suv" aria-pressed="false">SUV</button>
-              <button class="filter-chip" type="button" data-type-filter="sedan" aria-pressed="false">Sedán</button>
-              <button class="filter-chip" type="button" data-type-filter="minivan" aria-pressed="false">Miniván</button>
-            </div>
-          </div>
-
-          <div class="search-wrap">
-            <label class="search-label" for="searchInput">Buscar modelo</label>
-            <div class="search-box">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="10.8" cy="10.8" r="6.8"></circle>
-                <path d="m16 16 5 5"></path>
-              </svg>
-              <input id="searchInput" type="search" placeholder="Ej.: Tucson, Sportage…">
-            </div>
-          </div>
-        </div>
-
-        <p class="result-count" id="resultCount" aria-live="polite"></p>
-        <div class="vehicle-grid" id="vehicleGrid"></div>
-
-        <div class="empty-state" id="emptyState" hidden>
-          No encontramos modelos con esos filtros. Prueba otra búsqueda.
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-bordered" id="como-alquilar">
-      <div class="container">
-        <div class="section-heading">
-          <div>
-            <span class="eyebrow"><i class="eyebrow-dot"></i> Antes de reservar</span>
-            <h2>Confirma los detalles de tu alquiler.</h2>
-          </div>
-          <p>Las condiciones pueden variar según las fechas y el vehículo.</p>
-        </div>
-
-        <div class="steps-grid">
-          <article class="step-card">
-            <span class="step-number">01 / ELIGE</span>
-            <h3>Busca un modelo</h3>
-            <p>Usa los filtros para encontrar la marca y el tipo de vehículo que te interesan.</p>
-          </article>
-          <article class="step-card">
-            <span class="step-number">02 / CONSULTA</span>
-            <h3>Pregunta por disponibilidad</h3>
-            <p>Confirma si el vehículo está disponible en las fechas de tu viaje.</p>
-          </article>
-          <article class="step-card">
-            <span class="step-number">03 / REVISA</span>
-            <h3>Lee las condiciones</h3>
-            <p>Consulta tarifas, requisitos, depósito, cobertura y posibles cargos adicionales.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-bordered" id="informacion">
-      <div class="container">
-        <div class="section-heading">
-          <div>
-            <span class="eyebrow"><i class="eyebrow-dot"></i> Nota importante</span>
-            <h2>Información de referencia.</h2>
-          </div>
-        </div>
-
-        <div class="notice">
-          Los vehículos y las fotografías de esta página son ilustrativos; no garantizan que esos modelos estén en la flota ni disponibles para alquiler. Algunas imágenes se obtienen de un servicio externo y pueden mostrar otra versión o generación. Confirma directamente con Monero Rent a Car los vehículos disponibles, las tarifas y las condiciones de reserva.
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container footer-inner">
-      <span><strong>MONERO RENT A CAR</strong> · República Dominicana</span>
-      <span>Catálogo informativo · Fotos de referencia</span>
     </div>
-  </footer>
 
-  <div class="modal" id="vehicleModal" hidden>
-    <div class="modal-backdrop" data-close-modal></div>
-    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <button class="modal-close" id="closeModal" type="button" aria-label="Cerrar">×</button>
-      <span class="modal-brand" id="modalBrand"></span>
-      <h2 id="modalTitle"></h2>
-      <span class="modal-type" id="modalType"></span>
-      <p class="modal-description" id="modalDescription"></p>
-      <p class="modal-note">Confirma con Monero Rent a Car la disponibilidad, tarifa y condiciones de este vehículo.</p>
-    </section>
   </div>
 
-  <script>
-    "use strict";
+</section>
 
-    const vehicles = [
-      {
-        id: "hyundai-tucson",
-        brand: "Hyundai",
-        brandKey: "hyundai",
-        model: "Tucson",
-        type: "SUV",
-        typeKey: "suv",
-        tags: "hyundai,tucson",
-        description: "SUV versátil para recorridos urbanos y escapadas."
-      },
-      {
-        id: "hyundai-santa-fe",
-        brand: "Hyundai",
-        brandKey: "hyundai",
-        model: "Santa Fe",
-        type: "SUV",
-        typeKey: "suv",
-        tags: "hyundai,santafe",
-        description: "Una SUV para viajar con comodidad y espacio."
-      },
-      {
-        id: "hyundai-creta",
-        brand: "Hyundai",
-        brandKey: "hyundai",
-        model: "Creta",
-        type: "SUV",
-        typeKey: "suv",
-        tags: "hyundai,creta",
-        description: "SUV compacta para moverte por la ciudad."
-      },
-      {
-        id: "hyundai-elantra",
-        brand: "Hyundai",
-        brandKey: "hyundai",
-        model: "Elantra",
-        type: "Sedán",
-        typeKey: "sedan",
-        tags: "hyundai,elantra",
-        description: "Sedán para tus recorridos diarios y viajes."
-      },
-      {
-        id: "kia-sportage",
-        brand: "Kia",
-        brandKey: "kia",
-        model: "Sportage",
-        type: "SUV",
-        typeKey: "suv",
-        tags: "kia,sportage",
-        description: "SUV Kia para la ciudad o la carretera."
-      },
-      {
-        id: "kia-sorento",
-        brand: "Kia",
-        brandKey: "kia",
-        model: "Sorento",
-        type: "SUV",
-        typeKey: "suv",
-        tags: "kia,sorento",
-        description: "SUV espaciosa para distintos tipos de recorrido."
-      },
-      {
-        id: "kia-seltos",
-        brand: "Kia",
-        brandKey: "kia",
-        model: "Seltos",
-        type: "SUV",
-        typeKey: "suv",
-        tags: "kia,seltos",
-        description: "SUV compacta para explorar a tu propio ritmo."
-      },
-      {
-        id: "kia-k5",
-        brand: "Kia",
-        brandKey: "kia",
-        model: "K5",
-        type: "Sedán",
-        typeKey: "sedan",
-        tags: "kia,sedan",
-        description: "Sedán Kia para recorrer la ciudad y carretera."
-      },
-      {
-        id: "kia-carnival",
-        brand: "Kia",
-        brandKey: "kia",
-        model: "Carnival",
-        type: "Miniván",
-        typeKey: "minivan",
-        tags: "kia,minivan",
-        description: "Miniván para viajes con más pasajeros."
-      }
-    ];
+<div class="container features">
 
-    const vehicleGrid = document.getElementById("vehicleGrid");
-    const searchInput = document.getElementById("searchInput");
-    const resultCount = document.getElementById("resultCount");
-    const emptyState = document.getElementById("emptyState");
+  <div class="feature">
+    <div class="feature-icon">◆</div>
+    <div>
+      <h3>Hyundai y Kia</h3>
+      <p>Distintas opciones para tu viaje.</p>
+    </div>
+  </div>
 
-    let activeBrand = "all";
-    let activeType = "all";
+  <div class="feature">
+    <div class="feature-icon">⌖</div>
+    <div>
+      <h3>Explora República Dominicana</h3>
+      <p>Ciudad, carretera y aventura.</p>
+    </div>
+  </div>
 
-    function normalizeText(text) {
-      return String(text)
-        .toLocaleLowerCase("es")
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "");
-    }
+  <div class="feature">
+    <div class="feature-icon">✓</div>
+    <div>
+      <h3>Elige a tu manera</h3>
+      <p>Sedanes, SUV y minivanes.</p>
+    </div>
+  </div>
 
-    function imageUrl(vehicle, index) {
-const vehiclePhotos = [
-  "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=960&q=80",
-  "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=960&q=80",
-  "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=960&q=80",
-  "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=960&q=80",
-  "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=960&q=80",
-  "https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=960&q=80"
+</div>
+
+<section class="catalog container" id="flota">
+
+  <div class="label">Catálogo Monero</div>
+
+  <h2 class="section-title">
+    Explora nuestra <span class="red">flota.</span>
+  </h2>
+
+  <p class="subtitle">
+    Encuentra el vehículo que se adapta a tus necesidades.
+  </p>
+
+  <div class="filters">
+
+    <div class="filter-group">
+
+      <label for="brandFilter">Marca</label>
+
+      <select id="brandFilter">
+        <option value="all">Todas las marcas</option>
+        <option value="Hyundai">Hyundai</option>
+        <option value="Kia">Kia</option>
+      </select>
+
+    </div>
+
+    <div class="filter-group">
+
+      <label for="typeFilter">Categoría</label>
+
+      <select id="typeFilter">
+        <option value="all">Todos los tipos</option>
+        <option value="SUV">SUV</option>
+        <option value="Sedán">Sedán</option>
+        <option value="Miniván">Miniván</option>
+      </select>
+
+    </div>
+
+    <div class="filter-group search-group">
+
+      <label for="search">Buscar vehículo</label>
+
+      <input
+        type="search"
+        id="search"
+        placeholder="Ejemplo: Tucson, Sportage...">
+
+    </div>
+
+  </div>
+
+  <div class="catalog-top">
+
+    <span id="resultCount" aria-live="polite"></span>
+
+    <button class="reset" id="resetFilters">
+      Limpiar filtros
+    </button>
+
+  </div>
+
+  <div class="vehicle-grid" id="vehicleGrid"></div>
+
+  <div class="empty" id="empty" hidden>
+    No encontramos vehículos con esos filtros.
+  </div>
+
+</section>
+
+<section class="steps" id="alquiler">
+
+  <div class="container">
+
+    <div class="label">Cómo funciona</div>
+
+    <h2 class="section-title">
+      Tu alquiler en <span class="red">3 pasos.</span>
+    </h2>
+
+    <div class="steps-grid">
+
+      <div class="step">
+        <div class="step-number">01</div>
+        <h3>Selecciona tu vehículo</h3>
+        <p>
+          Explora el catálogo y selecciona el modelo
+          que mejor se adapte a tus necesidades.
+        </p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">02</div>
+        <h3>Consulta disponibilidad</h3>
+        <p>
+          Confirma las fechas, el lugar de entrega
+          y la tarifa de alquiler.
+        </p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">03</div>
+        <h3>Confirma tu reserva</h3>
+        <p>
+          Revisa los requisitos, la cobertura y las
+          condiciones antes de completar tu reserva.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="information container" id="informacion">
+
+  <div class="info-box">
+
+    <h2>Información importante</h2>
+
+    <p>
+      Este catálogo es una demostración de Monero
+      Rent a Car. Los modelos, colores, capacidades
+      e ilustraciones son de referencia. Las versiones,
+      tarifas y disponibilidad deben confirmarse antes
+      de realizar una reserva.
+    </p>
+
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+
+  <div class="container footer-content">
+
+    <div class="logo">
+
+      <div class="logo-icon">M</div>
+
+      <div>
+        <div class="logo-name">MONERO</div>
+        <div class="logo-sub">RENT A CAR</div>
+      </div>
+
+    </div>
+
+    <p>
+      © <span id="year"></span> Monero Rent a Car
+      · República Dominicana
+    </p>
+
+  </div>
+
+</footer>
+
+<dialog id="vehicleDialog">
+
+  <div class="modal-top">
+
+    <button class="modal-close" id="closeDialog"
+      aria-label="Cerrar">×</button>
+
+    <div id="modalImage"></div>
+
+  </div>
+
+  <div class="modal-content" id="modalContent"></div>
+
+</dialog>
+
+<script>
+
+"use strict";
+
+/* ======================================
+   CATÁLOGO DE VEHÍCULOS
+   ====================================== */
+
+const vehicles = [
+
+  {
+    id:"hyundai-tucson",
+    brand:"Hyundai",
+    model:"Tucson",
+    type:"SUV",
+    color:"#d51127",
+    colorName:"Rojo metálico",
+    seats:5,
+    shape:"suv",
+    description:"Una SUV versátil para disfrutar de la ciudad y la carretera.",
+    roof:77,
+    length:1
+  },
+
+  {
+    id:"hyundai-santa-fe",
+    brand:"Hyundai",
+    model:"Santa Fe",
+    type:"SUV",
+    color:"#e3e6e9",
+    colorName:"Blanco perla",
+    seats:7,
+    shape:"large",
+    description:"Espacio y comodidad para compartir viajes en familia.",
+    roof:60,
+    length:1.04
+  },
+
+  {
+    id:"hyundai-creta",
+    brand:"Hyundai",
+    model:"Creta",
+    type:"SUV",
+    color:"#2463ac",
+    colorName:"Azul metálico",
+    seats:5,
+    shape:"compact",
+    description:"Una SUV compacta para recorrer la ciudad con comodidad.",
+    roof:78,
+    length:.91
+  },
+
+  {
+    id:"hyundai-elantra",
+    brand:"Hyundai",
+    model:"Elantra",
+    type:"Sedán",
+    color:"#a2aab4",
+    colorName:"Gris plata",
+    seats:5,
+    shape:"sedan",
+    description:"Diseño moderno y una silueta deportiva para tus recorridos.",
+    roof:97,
+    length:1
+  },
+
+  {
+    id:"hyundai-sonata",
+    brand:"Hyundai",
+    model:"Sonata",
+    type:"Sedán",
+    color:"#333942",
+    colorName:"Gris oscuro",
+    seats:5,
+    shape:"sport",
+    description:"Elegancia y espacio para viajes de negocios o placer.",
+    roof:93,
+    length:1.04
+  },
+
+  {
+    id:"kia-sportage",
+    brand:"Kia",
+    model:"Sportage",
+    type:"SUV",
+    color:"#568070",
+    colorName:"Verde metálico",
+    seats:5,
+    shape:"suv",
+    description:"Estilo moderno para tus escapadas y recorridos diarios.",
+    roof:73,
+    length:1
+  },
+
+  {
+    id:"kia-sorento",
+    brand:"Kia",
+    model:"Sorento",
+    type:"SUV",
+    color:"#252b34",
+    colorName:"Negro metálico",
+    seats:7,
+    shape:"large",
+    description:"Una SUV espaciosa para disfrutar de viajes en grupo.",
+    roof:61,
+    length:1.04
+  },
+
+  {
+    id:"kia-seltos",
+    brand:"Kia",
+    model:"Seltos",
+    type:"SUV",
+    color:"#de7425",
+    colorName:"Naranja metálico",
+    seats:5,
+    shape:"compact",
+    description:"Una opción compacta con personalidad para explorar nuevos destinos.",
+    roof:74,
+    length:.93
+  },
+
+  {
+    id:"kia-k5",
+    brand:"Kia",
+    model:"K5",
+    type:"Sedán",
+    color:"#b20f26",
+    colorName:"Rojo deportivo",
+    seats:5,
+    shape:"sport",
+    description:"Un sedán de líneas deportivas y diseño atractivo.",
+    roof:96,
+    length:1.03
+  },
+
+  {
+    id:"kia-carnival",
+    brand:"Kia",
+    model:"Carnival",
+    type:"Miniván",
+    color:"#c7cbd1",
+    colorName:"Plata metálico",
+    seats:8,
+    shape:"van",
+    description:"Una alternativa para familias numerosas y viajes con equipaje.",
+    roof:52,
+    length:1.05
+  }
+
 ];
 
-function imageUrl(vehicle, index) {
-  return vehiclePhotos[index % vehiclePhotos.length];
-}
-    function cardMarkup(vehicle, index) {
-      const photo = imageUrl(vehicle, index);
+/* ======================================
+   GENERADOR DE ILUSTRACIONES SVG
+   ====================================== */
 
-      return `
-        <article class="vehicle-card">
-          <div class="vehicle-photo">
-            <img src="${photo}"
-                 alt="Foto de referencia de ${vehicle.brand} ${vehicle.model}; podría no ser la versión exacta"
-                 loading="lazy">
-            <div class="photo-tag">
-              <span>${vehicle.brand.toUpperCase()}</span>
-              <span>Foto de referencia</span>
-            </div>
-          </div>
-          <div class="vehicle-info">
-            <span class="vehicle-brand">${vehicle.brand}</span>
-            <h3>${vehicle.model}</h3>
-            <p>${vehicle.description}</p>
-            <div class="vehicle-bottom">
-              <span class="vehicle-type">${vehicle.type}</span>
-              <button class="details-button" type="button" data-details="${vehicle.id}">
-                Ver detalles →
-              </button>
-            </div>
-          </div>
-        </article>
+let illustrationNumber = 0;
+
+function createCar(vehicle){
+
+  const uid = "car" + (++illustrationNumber);
+
+  const color = vehicle.color;
+
+  const sedan =
+    vehicle.shape === "sedan" ||
+    vehicle.shape === "sport";
+
+  const van = vehicle.shape === "van";
+
+  const large = vehicle.shape === "large";
+
+  const compact = vehicle.shape === "compact";
+
+  const kia = vehicle.brand === "Kia";
+
+  const roof = vehicle.roof;
+
+  const wheelRadius = sedan ? 38 : 44;
+
+  const wheelY = 226;
+
+  const rearWheel = 145;
+
+  const frontWheel = 453;
+
+  const body = sedan
+    ? `
+      M48 209
+      L53 174
+      Q62 165 112 157
+      L171 148
+      Q203 ${roof} 249 ${roof}
+      L329 ${roof}
+      Q361 ${roof} 412 150
+      L510 166
+      Q548 170 553 195
+      L555 219
+      L530 232
+      L79 232
+      Q48 228 48 209 Z
+      `
+    : `
+      M47 211
+      L49 145
+      L66 ${roof+33}
+      Q73 ${roof+3} 100 ${roof}
+      L320 ${roof}
+      Q353 ${roof} 373 ${roof+26}
+      L420 144
+      L509 155
+      Q543 160 551 182
+      L555 215
+      L531 233
+      L75 233
+      Q46 228 47 211 Z
       `;
+
+  const windows = sedan
+    ? `
+      M180 148
+      Q213 ${roof+9} 251 ${roof+9}
+      L324 ${roof+9}
+      Q352 ${roof+9} 397 149 Z
+      `
+    : `
+      M76 141
+      L87 ${roof+23}
+      Q91 ${roof+10} 110 ${roof+10}
+      L316 ${roof+10}
+      Q340 ${roof+10} 360 ${roof+32}
+      L399 143 Z
+      `;
+
+  function wheel(x){
+
+    let spokes = "";
+
+    for(let i=0;i<10;i++){
+
+      spokes += `
+        <path
+          d="M-3 -7 L-6 -28 L1 -32 L5 -27 L3 -7 Z"
+          transform="rotate(${i*36})"
+          fill="url(#${uid}Metal)"
+          stroke="#505660"
+          stroke-width=".7"/>
+      `;
+
     }
 
-    function updateCatalog() {
-      const query = normalizeText(searchInput.value.trim());
+    return `
 
-      const filtered = vehicles.filter(vehicle => {
-        const matchesBrand =
-          activeBrand === "all" || vehicle.brandKey === activeBrand;
+      <g transform="translate(${x} ${wheelY})">
 
-        const matchesType =
-          activeType === "all" || vehicle.typeKey === activeType;
+        <circle
+          r="${wheelRadius+3}"
+          fill="#08090b"/>
 
-        const searchable = normalizeText(
-          `${vehicle.brand} ${vehicle.model} ${vehicle.type} ${vehicle.description}`
-        );
+        <circle
+          r="${wheelRadius}"
+          fill="#16181c"
+          stroke="#30333a"
+          stroke-width="2"/>
 
-        return matchesBrand && matchesType && (!query || searchable.includes(query));
-      });
+        <circle
+          r="${wheelRadius-5}"
+          fill="none"
+          stroke="#303239"
+          stroke-width="1.5"
+          stroke-dasharray="3 4"/>
 
-      vehicleGrid.innerHTML = filtered
-        .map(vehicle => cardMarkup(vehicle, vehicles.indexOf(vehicle)))
-        .join("");
+        <circle
+          r="31"
+          fill="#0a0c10"
+          stroke="#afb5bf"
+          stroke-width="3"/>
 
-      emptyState.hidden = filtered.length > 0;
-      resultCount.textContent =
-        `Mostrando ${filtered.length} vehículo${filtered.length === 1 ? "" : "s"}`;
+        <circle
+          r="23"
+          fill="#484d56"/>
 
-      vehicleGrid.querySelectorAll("img").forEach(image => {
-        image.addEventListener("error", () => {
-          image.style.display = "none";
-        }, { once: true });
-      });
+        <circle
+          r="18"
+          fill="none"
+          stroke="#252830"
+          stroke-dasharray="2 4"
+          stroke-width="3"/>
+
+        <rect
+          x="9"
+          y="-17"
+          width="9"
+          height="30"
+          rx="3"
+          fill="#be1125"/>
+
+        <g transform="scale(.9)">
+          ${spokes}
+        </g>
+
+        <circle
+          r="8"
+          fill="#343944"
+          stroke="#d5d8dd"
+          stroke-width="2"/>
+
+        <circle
+          r="3"
+          fill="#c9ced8"/>
+
+      </g>
+
+    `;
+
+  }
+
+  return `
+
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 600 320"
+    role="img"
+    aria-label="Ilustración conceptual de ${vehicle.brand} ${vehicle.model}">
+
+    <defs>
+
+      <linearGradient id="${uid}Paint"
+        x1="0" y1="0" x2="0" y2="1">
+
+        <stop offset="0%" stop-color="#ffffff"
+          stop-opacity=".96"/>
+
+        <stop offset="12%" stop-color="${color}"/>
+
+        <stop offset="45%" stop-color="${color}"/>
+
+        <stop offset="55%" stop-color="#ffffff"
+          stop-opacity=".55"/>
+
+        <stop offset="62%" stop-color="${color}"/>
+
+        <stop offset="100%" stop-color="#08090c"
+          stop-opacity=".92"/>
+
+      </linearGradient>
+
+      <linearGradient id="${uid}Glass"
+        x1="0" y1="0" x2=".6" y2="1">
+
+        <stop offset="0%" stop-color="#a8c4d5"/>
+        <stop offset="35%" stop-color="#3e5365"/>
+        <stop offset="70%" stop-color="#152330"/>
+        <stop offset="100%" stop-color="#080e15"/>
+
+      </linearGradient>
+
+      <linearGradient id="${uid}Metal"
+        x1="0" y1="0" x2="1" y2="1">
+
+        <stop offset="0%" stop-color="#ffffff"/>
+        <stop offset="40%" stop-color="#b6bdc8"/>
+        <stop offset="100%" stop-color="#555d69"/>
+
+      </linearGradient>
+
+      <radialGradient id="${uid}Shadow">
+
+        <stop offset="0%" stop-color="#000"
+          stop-opacity=".95"/>
+
+        <stop offset="100%" stop-color="#000"
+          stop-opacity="0"/>
+
+      </radialGradient>
+
+      <linearGradient id="${uid}Light"
+        x1="0" y1="0" x2="1" y2="0">
+
+        <stop offset="0%" stop-color="#dceeff"/>
+        <stop offset="100%" stop-color="#ffffff"/>
+
+      </linearGradient>
+
+      <clipPath id="${uid}BodyClip">
+        <path d="${body}"/>
+      </clipPath>
+
+      <clipPath id="${uid}WindowClip">
+        <path d="${windows}"/>
+      </clipPath>
+
+    </defs>
+
+    <!-- Piso y sombra -->
+
+    <ellipse
+      cx="300"
+      cy="267"
+      rx="285"
+      ry="31"
+      fill="url(#${uid}Shadow)"/>
+
+    <ellipse
+      cx="300"
+      cy="271"
+      rx="235"
+      ry="2"
+      fill="#e50920"
+      opacity=".18"/>
+
+    <g transform="
+      translate(300 0)
+      scale(${vehicle.length} 1)
+      translate(-300 0)">
+
+      <!-- Barras superiores -->
+
+      ${!sedan && !van ? `
+        <path
+          d="M113 ${roof}
+             L123 ${roof-7}
+             L300 ${roof-7}
+             L317 ${roof}"
+          fill="none"
+          stroke="#8c939c"
+          stroke-width="4"/>
+      ` : ""}
+
+      <!-- Chasis -->
+
+      <path
+        d="M62 196 L534 194
+           L530 235 L72 235 Z"
+        fill="#080a0e"/>
+
+      <!-- Carrocería -->
+
+      <path
+        d="${body}"
+        fill="${color}"
+        stroke="#111419"
+        stroke-width="3"/>
+
+      <path
+        d="${body}"
+        fill="url(#${uid}Paint)"
+        opacity=".78"/>
+
+      <g clip-path="url(#${uid}BodyClip)">
+
+        <!-- Reflejos metálicos -->
+
+        <path
+          d="M45 151 L558 153
+             L545 163 L67 171 Z"
+          fill="#ffffff"
+          opacity=".17"/>
+
+        <path
+          d="M50 175 L420 163
+             L535 170 L445 179
+             L215 198 L71 193 Z"
+          fill="#ffffff"
+          opacity=".12"/>
+
+        <path
+          d="M82 211 L395 202
+             L486 179 L526 207
+             L470 228 L62 228 Z"
+          fill="#000000"
+          opacity=".23"/>
+
+        <path
+          d="M184 187 L365 169 L396 198 L226 210 Z"
+          fill="#ffffff"
+          opacity=".08"/>
+
+        <!-- Paneles de puertas -->
+
+        <path
+          d="M${sedan?194:176} 147
+             L182 198 Q185 220 201 223"
+          stroke="#090c11"
+          stroke-width="1.7"
+          opacity=".65"
+          fill="none"/>
+
+        <path
+          d="M289 146 L290 223"
+          stroke="#090c11"
+          stroke-width="1.8"
+          opacity=".65"/>
+
+        <path
+          d="M398 147 L401 183
+             Q396 210 384 222"
+          stroke="#090c11"
+          stroke-width="1.8"
+          opacity=".65"
+          fill="none"/>
+
+        <!-- Protector inferior -->
+
+        <path
+          d="M45 219 L559 212
+             L550 239 L62 242 Z"
+          fill="#11151b"/>
+
+        <path
+          d="M185 226 L405 226"
+          stroke="#9ba3ae"
+          stroke-width="2.4"
+          opacity=".7"/>
+
+      </g>
+
+      <!-- Cristales -->
+
+      <path
+        d="${windows}"
+        fill="url(#${uid}Glass)"
+        stroke="#090e15"
+        stroke-width="6"
+        stroke-linejoin="round"/>
+
+      <g clip-path="url(#${uid}WindowClip)">
+
+        <path
+          d="M95 45 L157 45 L232 155 L192 155 Z"
+          fill="#ffffff"
+          opacity=".14"/>
+
+        <path
+          d="M280 39 L315 39 L383 150 L361 150 Z"
+          fill="#ffffff"
+          opacity=".12"/>
+
+        <path
+          d="M280 50 L293 50 L302 151 L287 151 Z"
+          fill="#0a1017"/>
+
+        ${!sedan ? `
+        <path
+          d="M161 52 L174 52 L183 151 L170 151 Z"
+          fill="#0b1018"/>
+        ` : ""}
+
+        ${van ? `
+        <path
+          d="M108 52 L117 52 L124 149 L113 149 Z"
+          fill="#0b1018"/>
+        ` : ""}
+
+        ${large ? `
+        <path
+          d="M95 68 L110 68 L120 150 L108 150 Z"
+          fill="#0b1018"/>
+        ` : ""}
+
+      </g>
+
+      <!-- Moldura de ventanas -->
+
+      <path
+        d="M${sedan?180:75} 149 L405 149"
+        fill="none"
+        stroke="#c9d3de"
+        stroke-width="2"
+        opacity=".8"/>
+
+      <!-- Manijas -->
+
+      <rect
+        x="201"
+        y="160"
+        width="24"
+        height="5"
+        rx="2.5"
+        fill="#101218"
+        opacity=".7"/>
+
+      <rect
+        x="202"
+        y="160"
+        width="22"
+        height="2"
+        rx="1"
+        fill="#d6dae0"/>
+
+      <rect
+        x="319"
+        y="160"
+        width="24"
+        height="5"
+        rx="2.5"
+        fill="#101218"
+        opacity=".7"/>
+
+      <rect
+        x="320"
+        y="160"
+        width="22"
+        height="2"
+        rx="1"
+        fill="#d6dae0"/>
+
+      <!-- Espejo retrovisor -->
+
+      <path
+        d="M378 140 L395 145 L390 154 L375 149 Z"
+        fill="#11151a"/>
+
+      <path
+        d="M373 133 Q393 127 405 137
+           L401 146 L376 146 Q367 142 373 133 Z"
+        fill="${color}"
+        stroke="#090d12"
+        stroke-width="2"/>
+
+      <path
+        d="M375 135 L398 136"
+        stroke="#ffffff"
+        stroke-width="2"
+        opacity=".6"/>
+
+      <!-- Luces traseras -->
+
+      <path
+        d="M50 153 L94 151 L106 164
+           L57 173 L48 168 Z"
+        fill="#6f0010"
+        stroke="#1a0b0f"
+        stroke-width="2"/>
+
+      <path
+        d="M52 155 L92 155 L97 160 L55 165 Z"
+        fill="#ff263b"/>
+
+      <path
+        d="M56 157 L89 157"
+        stroke="#ffd0d1"
+        stroke-width="2"/>
+
+      <!-- Faros delanteros -->
+
+      ${kia ? `
+
+        <path
+          d="M475 153 L533 162
+             L545 176 L526 183 L515 169 L482 164 Z"
+          fill="#16202c"
+          stroke="#090b0e"
+          stroke-width="2"/>
+
+        <path
+          d="M480 156 L526 164 L535 176 L528 178"
+          fill="none"
+          stroke="url(#${uid}Light)"
+          stroke-width="5"
+          stroke-linejoin="round"/>
+
+      ` : `
+
+        <path
+          d="M466 153 L529 160
+             L545 174 L503 170 L480 163 Z"
+          fill="#121925"
+          stroke="#111"
+          stroke-width="2"/>
+
+        <path
+          d="M471 156 L528 163 L538 170"
+          fill="none"
+          stroke="url(#${uid}Light)"
+          stroke-width="5"/>
+
+        <path
+          d="M509 174 L537 180 L532 190 L514 187 Z"
+          fill="#d7ecff"
+          opacity=".85"/>
+
+      `}
+
+      <!-- Parrilla frontal -->
+
+      <path
+        d="M535 177 L551 182
+           L555 211 L527 215 L518 201 Z"
+        fill="#0a0c10"
+        stroke="#333842"
+        stroke-width="2"/>
+
+      <path
+        d="M534 187 L549 190
+           M530 194 L550 197
+           M527 201 L551 204"
+        stroke="#58606a"
+        stroke-width="2"/>
+
+      <rect
+        x="519"
+        y="211"
+        width="28"
+        height="4"
+        rx="2"
+        fill="#d1e5ed"/>
+
+      <!-- Guardabarros -->
+
+      <path
+        d="M${rearWheel-wheelRadius-6} 228
+           A${wheelRadius+6} ${wheelRadius+6}
+           0 0 1 ${rearWheel+wheelRadius+6} 228"
+        fill="#090b0e"
+        stroke="#171c23"
+        stroke-width="${sedan?3:7}"/>
+
+      <path
+        d="M${frontWheel-wheelRadius-6} 228
+           A${wheelRadius+6} ${wheelRadius+6}
+           0 0 1 ${frontWheel+wheelRadius+6} 228"
+        fill="#090b0e"
+        stroke="#171c23"
+        stroke-width="${sedan?3:7}"/>
+
+      <!-- Ruedas -->
+
+      ${wheel(rearWheel)}
+
+      ${wheel(frontWheel)}
+
+      <!-- Detalles según carrocería -->
+
+      ${van ? `
+        <path
+          d="M118 172 L281 172"
+          stroke="#11151a"
+          stroke-width="3"/>
+
+        <rect
+          x="59"
+          y="92"
+          width="7"
+          height="54"
+          rx="3"
+          fill="#a20e20"/>
+      ` : ""}
+
+      ${compact ? `
+        <path
+          d="M85 ${roof+4} L310 ${roof+4}"
+          stroke="#101418"
+          stroke-width="7"/>
+      ` : ""}
+
+      ${vehicle.shape==="sport" ? `
+        <path
+          d="M49 169 L113 156"
+          stroke="#15191f"
+          stroke-width="6"/>
+
+        <path
+          d="M197 223 L395 223"
+          stroke="${color}"
+          stroke-width="4"/>
+      ` : ""}
+
+    </g>
+
+  </svg>
+
+  `;
+
+}
+
+/* ======================================
+   FOTOGRAFÍAS LOCALES OPCIONALES
+   ====================================== */
+
+function showVehicleImage(container,vehicle){
+
+  container.innerHTML=createCar(vehicle);
+
+  const image=new Image();
+
+  image.alt=vehicle.brand+" "+vehicle.model;
+
+  image.onload=function(){
+
+    container.replaceChildren(image);
+
+    const parent=container.closest(".vehicle-image");
+
+    if(parent){
+
+      const note=parent.querySelector(".image-note");
+
+      if(note){
+        note.textContent="Fotografía";
+      }
+
     }
 
-    document.querySelectorAll("[data-brand-filter]").forEach(button => {
-      button.addEventListener("click", () => {
-        activeBrand = button.dataset.brandFilter;
+  };
 
-        document.querySelectorAll("[data-brand-filter]").forEach(item => {
-          const selected = item === button;
-          item.classList.toggle("active", selected);
-          item.setAttribute("aria-pressed", String(selected));
-        });
+  image.onerror=function(){
 
-        updateCatalog();
-      });
-    });
+    // Si no existe una fotografía local
+    // se conserva la ilustración SVG.
 
-    document.querySelectorAll("[data-type-filter]").forEach(button => {
-      button.addEventListener("click", () => {
-        activeType = button.dataset.typeFilter;
+  };
 
-        document.querySelectorAll("[data-type-filter]").forEach(item => {
-          const selected = item === button;
-          item.classList.toggle("active", selected);
-          item.setAttribute("aria-pressed", String(selected));
-        });
+  image.src="./"+vehicle.id+".jpg";
 
-        updateCatalog();
-      });
-    });
+}
 
-    searchInput.addEventListener("input", updateCatalog);
+/* ======================================
+   ELEMENTOS PRINCIPALES
+   ====================================== */
 
-    const modal = document.getElementById("vehicleModal");
-    const closeModalButton = document.getElementById("closeModal");
-    let previousFocus = null;
+const $=id=>document.getElementById(id);
 
-    function openModal(vehicleId) {
-      const vehicle = vehicles.find(item => item.id === vehicleId);
-      if (!vehicle) return;
+const grid=$("vehicleGrid");
 
-      previousFocus = document.activeElement;
-      document.getElementById("modalBrand").textContent = vehicle.brand;
-      document.getElementById("modalTitle").textContent =
-        `${vehicle.brand} ${vehicle.model}`;
-      document.getElementById("modalType").textContent = vehicle.type;
-      document.getElementById("modalDescription").textContent = vehicle.description;
+const brandFilter=$("brandFilter");
 
-      modal.hidden = false;
-      document.body.classList.add("modal-open");
-      closeModalButton.focus();
+const typeFilter=$("typeFilter");
+
+const search=$("search");
+
+const dialog=$("vehicleDialog");
+
+let favoritesOnly=false;
+
+let favorites=new Set();
+
+try{
+
+  const saved=JSON.parse(
+    localStorage.getItem("monero-favorites")||"[]"
+  );
+
+  if(Array.isArray(saved)){
+
+    favorites=new Set(
+      saved.filter(id=>vehicles.some(v=>v.id===id))
+    );
+
+  }
+
+}catch(error){
+
+  favorites=new Set();
+
+}
+
+/* ======================================
+   FAVORITOS
+   ====================================== */
+
+function saveFavorites(){
+
+  try{
+
+    localStorage.setItem(
+      "monero-favorites",
+      JSON.stringify([...favorites])
+    );
+
+  }catch(error){}
+
+  $("favoriteCount").textContent=favorites.size;
+
+}
+
+function toggleFavorite(id){
+
+  if(favorites.has(id)){
+
+    favorites.delete(id);
+
+  }else{
+
+    favorites.add(id);
+
+  }
+
+  saveFavorites();
+
+  renderCatalog();
+
+}
+
+/* ======================================
+   BUSCADOR
+   ====================================== */
+
+function normalize(text){
+
+  return String(text)
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g,"");
+
+}
+
+/* ======================================
+   GENERAR TARJETAS
+   ====================================== */
+
+function createCard(vehicle){
+
+  const article=document.createElement("article");
+
+  article.className="vehicle-card";
+
+  const saved=favorites.has(vehicle.id);
+
+  article.innerHTML=`
+
+    <div class="vehicle-image">
+
+      <span class="type-badge">
+        ${vehicle.type}
+      </span>
+
+      <button
+        class="favorite-btn ${saved?"saved":""}"
+        data-favorite="${vehicle.id}"
+        aria-label="${saved?"Quitar de favoritos":"Guardar en favoritos"} ${vehicle.model}"
+        aria-pressed="${saved}">
+
+        ${saved?"♥":"♡"}
+
+      </button>
+
+      <div class="art"></div>
+
+      <span class="image-note">
+        Ilustración de referencia
+      </span>
+
+    </div>
+
+    <div class="vehicle-body">
+
+      <div class="vehicle-brand">
+        ${vehicle.brand.toUpperCase()}
+      </div>
+
+      <h3>${vehicle.model}</h3>
+
+      <p>${vehicle.description}</p>
+
+      <div class="specs">
+
+        <span class="spec">
+          ${vehicle.seats} pasajeros*
+        </span>
+
+        <span class="spec">
+          Automático*
+        </span>
+
+        <span class="spec">
+          ${vehicle.type}
+        </span>
+
+      </div>
+
+      <div class="card-bottom">
+
+        <div class="price">
+          Consultar tarifa
+          <small>Alquiler por día</small>
+        </div>
+
+        <button
+          class="details-btn"
+          data-details="${vehicle.id}">
+          Ver detalles →
+        </button>
+
+      </div>
+
+    </div>
+
+  `;
+
+  showVehicleImage(
+    article.querySelector(".art"),
+    vehicle
+  );
+
+  return article;
+
+}
+
+/* ======================================
+   MOSTRAR CATÁLOGO
+   ====================================== */
+
+function renderCatalog(){
+
+  const query=normalize(search.value.trim());
+
+  const filtered=vehicles.filter(vehicle=>{
+
+    const brandMatches=
+      brandFilter.value==="all"||
+      vehicle.brand===brandFilter.value;
+
+    const typeMatches=
+      typeFilter.value==="all"||
+      vehicle.type===typeFilter.value;
+
+    const favoriteMatches=
+      !favoritesOnly||favorites.has(vehicle.id);
+
+    const searchText=normalize(
+      vehicle.brand+" "+
+      vehicle.model+" "+
+      vehicle.type+" "+
+      vehicle.colorName
+    );
+
+    return brandMatches&&
+           typeMatches&&
+           favoriteMatches&&
+           searchText.includes(query);
+
+  });
+
+  grid.replaceChildren();
+
+  filtered.forEach(vehicle=>{
+
+    grid.appendChild(createCard(vehicle));
+
+  });
+
+  $("resultCount").textContent=
+    "Mostrando "+filtered.length+
+    " de "+vehicles.length+" vehículos";
+
+  $("empty").hidden=filtered.length!==0;
+
+  $("empty").textContent=favoritesOnly
+    ?"No hay favoritos que coincidan con estos filtros."
+    :"No encontramos vehículos con esos filtros.";
+
+  $("favoriteCount").textContent=favorites.size;
+
+}
+
+/* ======================================
+   DETALLES DEL VEHÍCULO
+   ====================================== */
+
+function openVehicle(id){
+
+  const vehicle=vehicles.find(v=>v.id===id);
+
+  if(!vehicle)return;
+
+  $("modalImage").innerHTML='<div class="art"></div>';
+
+  showVehicleImage(
+    $("modalImage").querySelector(".art"),
+    vehicle
+  );
+
+  $("modalContent").innerHTML=`
+
+    <div class="vehicle-brand">
+      ${vehicle.brand.toUpperCase()}
+    </div>
+
+    <h2>${vehicle.model}</h2>
+
+    <p>${vehicle.description}</p>
+
+    <div class="modal-row">
+      <span>Marca</span>
+      <strong>${vehicle.brand}</strong>
+    </div>
+
+    <div class="modal-row">
+      <span>Modelo</span>
+      <strong>${vehicle.model}</strong>
+    </div>
+
+    <div class="modal-row">
+      <span>Categoría</span>
+      <strong>${vehicle.type}</strong>
+    </div>
+
+    <div class="modal-row">
+      <span>Capacidad estimada</span>
+      <strong>${vehicle.seats} pasajeros</strong>
+    </div>
+
+    <div class="modal-row">
+      <span>Transmisión de referencia</span>
+      <strong>Automática</strong>
+    </div>
+
+    <div class="modal-row">
+      <span>Color ilustrativo</span>
+      <strong>${vehicle.colorName}</strong>
+    </div>
+
+    <div class="modal-row">
+      <span>Tarifa diaria</span>
+      <strong>Por consultar</strong>
+    </div>
+
+    <p style="margin-top:18px;font-size:12px">
+
+      Las características pueden variar según
+      el año, la versión y la unidad disponible.
+      Este catálogo no confirma reservas.
+
+    </p>
+
+    <button class="primary-btn" id="returnCatalog">
+      Volver al catálogo
+    </button>
+
+  `;
+
+  $("returnCatalog").onclick=()=>dialog.close();
+
+  dialog.showModal();
+
+}
+
+grid.addEventListener("click",event=>{
+
+  const favorite=event.target.closest("[data-favorite]");
+
+  const details=event.target.closest("[data-details]");
+
+  if(favorite){
+
+    toggleFavorite(favorite.dataset.favorite);
+
+  }
+
+  if(details){
+
+    openVehicle(details.dataset.details);
+
+  }
+
+});
+
+$("closeDialog").onclick=()=>dialog.close();
+
+dialog.addEventListener("click",event=>{
+
+  if(event.target===dialog){
+
+    const rect=dialog.getBoundingClientRect();
+
+    if(
+      event.clientX<rect.left||
+      event.clientX>rect.right||
+      event.clientY<rect.top||
+      event.clientY>rect.bottom
+    ){
+
+      dialog.close();
+
     }
 
-    function closeModal() {
-      modal.hidden = true;
-      document.body.classList.remove("modal-open");
-      if (previousFocus) previousFocus.focus();
-    }
+  }
 
-    vehicleGrid.addEventListener("click", event => {
-      const button = event.target.closest("[data-details]");
-      if (button) openModal(button.dataset.details);
-    });
+});
 
-    closeModalButton.addEventListener("click", closeModal);
+/* ======================================
+   EVENTOS
+   ====================================== */
 
-    modal.addEventListener("click", event => {
-      if (event.target.hasAttribute("data-close-modal")) closeModal();
-    });
+brandFilter.addEventListener("change",renderCatalog);
 
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape" && !modal.hidden) closeModal();
-    });
+typeFilter.addEventListener("change",renderCatalog);
 
-    const menuToggle = document.getElementById("menuToggle");
-    const siteNav = document.getElementById("siteNav");
+search.addEventListener("input",renderCatalog);
 
-    menuToggle.addEventListener("click", () => {
-      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
-      menuToggle.setAttribute("aria-expanded", String(!isOpen));
-      menuToggle.setAttribute("aria-label", isOpen ? "Abrir menú" : "Cerrar menú");
-      siteNav.classList.toggle("open", !isOpen);
-    });
+$("favoritesToggle").addEventListener("click",()=>{
 
-    siteNav.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", () => {
-        siteNav.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Abrir menú");
-      });
-    });
+  favoritesOnly=!favoritesOnly;
 
-    document.querySelectorAll("img").forEach(image => {
-      image.addEventListener("error", () => {
-        image.style.display = "none";
-      }, { once: true });
-    });
+  $("favoritesToggle").classList.toggle(
+    "active",
+    favoritesOnly
+  );
 
-    updateCatalog();
-  </script>
+  $("favoritesToggle").setAttribute(
+    "aria-pressed",
+    String(favoritesOnly)
+  );
+
+  renderCatalog();
+
+  $("flota").scrollIntoView({
+    behavior:"smooth"
+  });
+
+});
+
+$("resetFilters").addEventListener("click",()=>{
+
+  brandFilter.value="all";
+
+  typeFilter.value="all";
+
+  search.value="";
+
+  favoritesOnly=false;
+
+  $("favoritesToggle").classList.remove("active");
+
+  $("favoritesToggle").setAttribute(
+    "aria-pressed",
+    "false"
+  );
+
+  renderCatalog();
+
+});
+
+/* ======================================
+   INICIAR PÁGINA
+   ====================================== */
+
+$("year").textContent=new Date().getFullYear();
+
+showVehicleImage(
+  $("heroCar"),
+  vehicles[0]
+);
+
+renderCatalog();
+
+</script>
+
 </body>
 </html>
