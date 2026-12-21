@@ -1,3213 +1,690 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-
 <head>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080808">
-
-<title>Monero Rent a Car | República Dominicana</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monero Rent a Car</title>
+<meta name="description" content="Alquiler de vehículos Hyundai y Kia en República Dominicana.">
+<meta name="theme-color" content="#0a0a0a">
 <style>
-
 :root{
+  --bg:#0a0a0a;
+  --surface:#121212;
+  --line:#242424;
+  --text:#f2f2f2;
+  --muted:#8d8d8d;
   --red:#ed1026;
-  --red-light:#ff3548;
-  --black:#080808;
-  --dark:#101010;
-  --card:#171717;
-  --border:#303030;
-  --gray:#aaa;
-  --white:#fff;
+  --red-soft:#ff3548;
+  --radius:6px;
+  --max:1120px;
 }
-
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-}
-
-html{
-  scroll-behavior:smooth;
-}
-
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
 body{
-  background:var(--black);
-  color:white;
-  font-family:Arial,Helvetica,sans-serif;
-  overflow-x:hidden;
-  line-height:1.5;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,Helvetica,sans-serif;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
 }
-
-a{
-  color:inherit;
-  text-decoration:none;
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(var(--max),100% - 40px);margin-inline:auto}
+section{padding:88px 0}
+.eyebrow{
+  font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--red);font-weight:600;margin-bottom:14px;
 }
+h1,h2,h3{font-weight:600;letter-spacing:-.02em;line-height:1.1}
+h2{font-size:clamp(1.7rem,3.4vw,2.4rem)}
+.muted{color:var(--muted)}
 
-button,input,select{
-  font:inherit;
+/* Botones */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:13px 24px;border-radius:999px;font-size:.9rem;font-weight:600;
+  border:1px solid var(--line);transition:.2s;
 }
+.btn:hover{border-color:var(--text)}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+.btn.primary:hover{background:var(--red-soft);border-color:var(--red-soft)}
 
-button{
-  cursor:pointer;
-}
-
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-select:focus-visible{
-  outline:2px solid #ff5867;
-  outline-offset:4px;
-}
-
-[hidden]{
-  display:none!important;
-}
-
-.container{
-  width:min(1240px,92%);
-  margin:auto;
-}
-
-::selection{
-  background:var(--red);
-  color:white;
-}
-
-::-webkit-scrollbar{
-  width:9px;
-}
-
-::-webkit-scrollbar-track{
-  background:#101010;
-}
-
-::-webkit-scrollbar-thumb{
-  background:#a20d1c;
-  border-radius:10px;
-}
-
-/* ===================================
-   LOGO MONERO
-=================================== */
-
-.logo{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  flex-shrink:0;
-}
-
-.mo-logo{
-  width:112px;
-  height:auto;
-  display:block;
-  overflow:visible;
-}
-
-.logo-text{
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-}
-
-.logo-name{
-  font-size:25px;
-  font-weight:1000;
-  font-style:italic;
-  letter-spacing:-1px;
-  line-height:1;
-}
-
-.logo-name span{
-  color:var(--red);
-}
-
-.logo-caption{
-  margin-top:6px;
-  color:#d2d2d2;
-  font-size:10px;
-  font-weight:bold;
-  letter-spacing:4px;
-}
-
-.logo:hover .mo-logo{
-  filter:drop-shadow(0 0 10px #ed102655);
-}
-
-/* ===================================
-   ENCABEZADO
-=================================== */
-
+/* Header */
 header{
-  position:sticky;
-  top:0;
-  z-index:100;
-  background:rgba(8,8,8,.96);
-  backdrop-filter:blur(18px);
-  border-bottom:1px solid #292929;
-}
-
-header::after{
-  content:"";
-  display:block;
-  height:2px;
-  background:linear-gradient(
-    90deg,
-    transparent,
-    #ed1026,
-    #ed1026,
-    transparent
-  );
-  opacity:.75;
-}
-
-.navbar{
-  min-height:88px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:22px;
-  position:relative;
-}
-
-nav{
-  display:flex;
-  align-items:center;
-  gap:30px;
-}
-
-nav a{
-  position:relative;
-  font-size:14px;
-  font-weight:600;
-  color:#ccc;
-  transition:.25s;
-}
-
-nav a::after{
-  content:"";
-  position:absolute;
-  bottom:-8px;
-  left:0;
-  width:0;
-  height:2px;
-  background:var(--red);
-  transition:.3s;
-}
-
-nav a:hover{
-  color:white;
-}
-
-nav a:hover::after{
-  width:100%;
-}
-
-.header-actions{
-  display:flex;
-  align-items:center;
-  gap:10px;
-}
-
-.favorite-nav{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  padding:11px 17px;
-  background:#181818;
-  color:white;
-  border:1px solid #353535;
-  border-radius:9px;
-  font-size:13px;
-  transition:.25s;
-}
-
-.favorite-nav:hover,
-.favorite-nav.active{
-  background:var(--red);
-  border-color:var(--red);
-}
-
-.favorite-symbol{
-  font-size:21px;
-  line-height:1;
-}
-
-.menu-button{
-  display:none;
-  background:#191919;
-  border:1px solid #333;
-  color:white;
-  border-radius:8px;
-  width:42px;
-  height:42px;
-  font-size:23px;
-}
-
-/* ===================================
-   PORTADA
-=================================== */
-
-.hero{
-  position:relative;
-  min-height:620px;
-  display:flex;
-  align-items:center;
-  overflow:hidden;
-  isolation:isolate;
-  background:
-    radial-gradient(
-      ellipse at 83% 52%,
-      #900c1a55,
-      transparent 49%
-    ),
-    linear-gradient(
-      120deg,
-      #070707 25%,
-      #111 80%,
-      #17090a
-    );
-}
-
-.hero::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:-2;
-  background:
-    repeating-linear-gradient(
-      120deg,
-      transparent 0,
-      transparent 80px,
-      #ffffff04 80px,
-      #ffffff04 81px
-    );
-}
-
-.hero-content{
-  display:grid;
-  grid-template-columns:.95fr 1.15fr;
-  align-items:center;
-  gap:45px;
-  padding:80px 0 110px;
-  position:relative;
-  z-index:2;
-}
-
-.hero-label{
-  display:inline-flex;
-  align-items:center;
-  gap:10px;
-  color:#ff4859;
-  border:1px solid #76202a;
-  background:#ed102612;
-  padding:8px 14px;
-  border-radius:5px;
-  font-size:11px;
-  letter-spacing:2px;
-  font-weight:800;
-  text-transform:uppercase;
-}
-
-.hero-label::before{
-  content:"";
-  width:7px;
-  height:7px;
-  border-radius:50%;
-  background:var(--red);
-  box-shadow:0 0 12px #ff1837;
-}
-
-.hero h1{
-  font-size:clamp(47px,5.4vw,82px);
-  font-weight:1000;
-  font-style:italic;
-  letter-spacing:-3px;
-  line-height:1;
-  margin:24px 0;
-  text-transform:uppercase;
-}
-
-.hero h1 .red{
-  color:var(--red);
-  text-shadow:0 0 35px #ed102625;
-}
-
-.hero-description{
-  color:#b5b5b5;
-  font-size:16px;
-  line-height:1.8;
-  max-width:480px;
-}
-
-.hero-buttons{
-  margin-top:32px;
-  display:flex;
-  gap:13px;
-  flex-wrap:wrap;
-}
-
-.primary-btn{
-  display:inline-flex;
-  justify-content:center;
-  align-items:center;
-  gap:12px;
-  border:none;
-  color:white;
-  background:linear-gradient(
-    135deg,
-    #ff1730,
-    #ba0015
-  );
-  padding:16px 24px;
-  border-radius:7px;
-  font-size:14px;
-  font-weight:800;
-  transition:.3s;
-}
-
-.primary-btn:hover{
-  transform:translateY(-3px);
-  box-shadow:0 10px 30px #ed10264d;
-}
-
-.secondary-btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  padding:16px 24px;
-  background:#ffffff06;
-  border:1px solid #484848;
-  color:white;
-  font-size:14px;
-  font-weight:700;
-  border-radius:7px;
-  transition:.3s;
-}
-
-.secondary-btn:hover{
-  background:#242424;
-  border-color:#ed1026;
-}
-
-.hero-stats{
-  display:flex;
-  gap:35px;
-  margin-top:42px;
-}
-
-.hero-stat strong{
-  display:block;
-  color:white;
-  font-size:29px;
-  font-weight:900;
-  font-style:italic;
-}
-
-.hero-stat span{
-  color:#999;
-  font-size:11px;
-  text-transform:uppercase;
-  letter-spacing:1px;
-}
-
-.hero-stat:not(:last-child){
-  border-right:1px solid #353535;
-  padding-right:30px;
-}
-
-/* VEHÍCULO DESTACADO */
-
-.hero-showcase{
-  position:relative;
-  min-width:0;
-}
-
-.hero-image{
-  position:relative;
-  overflow:hidden;
-  border:1px solid #ffffff22;
-  border-radius:18px;
-  background:#191919;
-  box-shadow:
-    0 35px 65px #0009,
-    0 0 60px #ed10261c;
-  aspect-ratio:1.35;
-}
-
-.hero-image img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block;
-}
-
-.hero-image::after{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:linear-gradient(
-    180deg,
-    #0002 0%,
-    transparent 42%,
-    #000d 100%
-  );
-  pointer-events:none;
-}
-
-.hero-image-tag{
-  position:absolute;
-  top:20px;
-  left:20px;
-  color:white;
-  background:var(--red);
-  padding:8px 13px;
-  border-radius:5px;
-  font-size:10px;
-  font-weight:900;
-  letter-spacing:1px;
-  z-index:3;
-}
-
-.hero-image-content{
-  position:absolute;
-  bottom:25px;
-  left:25px;
-  right:25px;
-  z-index:3;
-}
-
-.hero-image-content small{
-  color:#ff6675;
-  text-transform:uppercase;
-  font-size:12px;
-  font-weight:bold;
-  letter-spacing:3px;
-}
-
-.hero-image-content h2{
-  font-size:38px;
-  line-height:1.1;
-  font-style:italic;
-  font-weight:900;
-  margin-top:5px;
-}
-
-.showcase-control{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-top:17px;
-  gap:15px;
-}
-
-.slide-count{
-  color:#aaa;
-  font-size:12px;
-  letter-spacing:2px;
-}
-
-.slide-count strong{
-  color:var(--red-light);
-  font-size:20px;
-}
-
-.slide-buttons{
-  display:flex;
-  gap:10px;
-}
-
-.slide-buttons button{
-  width:43px;
-  height:43px;
-  background:#191919;
-  border:1px solid #383838;
-  color:white;
-  font-size:22px;
-  border-radius:8px;
-  transition:.25s;
-}
-
-.slide-buttons button:hover{
-  background:var(--red);
-  border-color:var(--red);
-}
-
-.speed-line{
-  position:absolute;
-  right:-60px;
-  height:3px;
-  border-radius:5px;
-  background:linear-gradient(
-    90deg,
-    transparent,
-    #ed1026
-  );
-  transform:skewX(-35deg);
-  z-index:-1;
-}
-
-.speed-line.one{
-  top:16%;
-  width:115%;
-}
-
-.speed-line.two{
-  top:20%;
-  width:90%;
-  opacity:.6;
-}
-
-.speed-line.three{
-  top:24%;
-  width:75%;
-  opacity:.3;
-}
-
-/* ===================================
-   CARRETERA DECORATIVA
-=================================== */
-
-.road{
-  position:relative;
-  height:53px;
-  overflow:hidden;
-  background:
-    repeating-linear-gradient(
-      45deg,
-      #1a1a1a 0px,
-      #1a1a1a 2px,
-      #191919 2px,
-      #191919 4px
-    );
-  border-top:2px solid #343434;
-  border-bottom:2px solid #343434;
-}
-
-.road::before{
-  position:absolute;
-  content:"";
-  left:0;
-  right:0;
-  top:7px;
-  bottom:7px;
-  border-top:2px solid #ffffff42;
-  border-bottom:2px solid #ffffff42;
-}
-
-.road-center{
-  position:absolute;
-  width:calc(100% + 100px);
-  height:3px;
-  top:50%;
-  background:repeating-linear-gradient(
-    90deg,
-    #ffffff9c 0,
-    #ffffff9c 38px,
-    transparent 38px,
-    transparent 78px
-  );
-  animation:roadMove 2.5s linear infinite;
-}
-
-@keyframes roadMove{
-  from{
-    transform:translateX(0);
-  }
-  to{
-    transform:translateX(-78px);
-  }
-}
-
-.road-light{
-  position:absolute;
-  width:130px;
-  height:3px;
-  top:12px;
-  left:-150px;
-  background:linear-gradient(
-    90deg,
-    transparent,
-    #ff132a
-  );
-  box-shadow:0 0 12px #ed1026;
-  animation:lightMove 5s linear infinite;
-}
-
-@keyframes lightMove{
-  from{
-    left:-150px;
-  }
-  to{
-    left:105%;
-  }
-}
-
-/* ===================================
-   CATÁLOGO
-=================================== */
-
-.catalog{
-  padding:85px 0;
-  scroll-margin-top:90px;
-}
-
-.section-label{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  color:#ff3f51;
-  font-size:12px;
-  letter-spacing:2px;
-  font-weight:900;
-  text-transform:uppercase;
-}
-
-.section-label::before{
-  content:"";
-  width:30px;
-  height:4px;
-  background:var(--red);
-  transform:skewX(-25deg);
-}
-
-.section-title{
-  font-size:clamp(34px,4.4vw,55px);
-  text-transform:uppercase;
-  font-style:italic;
-  font-weight:1000;
-  letter-spacing:-1.7px;
-  margin:12px 0;
-  line-height:1.1;
-}
-
-.red{
-  color:var(--red-light);
-}
-
-.section-description{
-  color:#aaa;
-  font-size:15px;
-  max-width:640px;
-  line-height:1.7;
-}
-
-.filters{
-  display:grid;
-  grid-template-columns:1fr 1fr 1.35fr;
-  align-items:end;
-  gap:18px;
-  margin-top:35px;
-  border:1px solid #2a2a2a;
-  border-left:4px solid var(--red);
-  background:linear-gradient(
-    135deg,
-    #171717,
-    #101010
-  );
-  padding:22px;
-  border-radius:12px;
-}
-
-.filter-group{
-  min-width:0;
-}
-
-.filter-group label{
-  display:block;
-  margin-bottom:9px;
-  font-size:11px;
-  font-weight:800;
-  letter-spacing:1.4px;
-  color:#aaa;
-  text-transform:uppercase;
-}
-
-.filter-group select,
-.filter-group input{
-  width:100%;
-  background:#090909;
-  border:1px solid #363636;
-  color:white;
-  min-height:48px;
-  border-radius:8px;
-  padding:12px;
-  outline:none;
-  transition:.2s;
-}
-
-.filter-group select:focus,
-.filter-group input:focus{
-  border-color:var(--red);
-  box-shadow:0 0 12px #ed10261a;
-}
-
-.catalog-info{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin:23px 0;
-  gap:12px;
-}
-
-#resultCount{
-  font-size:13px;
-  color:#aaa;
-}
-
-.clear-filters{
-  color:#ff4b5c;
-  background:none;
-  border:none;
-  font-size:13px;
-}
-
-.vehicle-grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:24px;
-}
-
-.vehicle-card{
-  position:relative;
-  overflow:hidden;
-  min-width:0;
-  background:linear-gradient(
-    145deg,
-    #1b1b1b,
-    #111
-  );
-  border:1px solid #2c2c2c;
-  border-radius:15px;
-  transition:transform .35s,border-color .35s,box-shadow .35s;
-}
-
-.vehicle-card:hover{
-  transform:translateY(-7px);
-  border-color:#b71828;
-  box-shadow:0 18px 36px #0009;
-}
-
-.vehicle-card::after{
-  position:absolute;
-  content:"";
-  bottom:0;
-  left:0;
-  height:3px;
-  width:0;
-  background:var(--red);
-  transition:.4s;
-}
-
-.vehicle-card:hover::after{
-  width:100%;
-}
-
-.vehicle-photo{
-  position:relative;
-  overflow:hidden;
-  aspect-ratio:1.65;
-  background:#202020;
-}
-
-.vehicle-photo img{
-  width:100%;
-  height:100%;
-  display:block;
-  object-fit:cover;
-  transition:transform .6s;
-}
-
-.vehicle-card:hover .vehicle-photo img{
-  transform:scale(1.07);
-}
-
-.vehicle-photo::after{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:linear-gradient(
-    transparent 56%,
-    #0008
-  );
-  pointer-events:none;
-}
-
-.vehicle-badge{
-  position:absolute;
-  top:15px;
-  left:15px;
-  z-index:3;
-  padding:6px 12px;
-  border-radius:4px;
-  background:#0a0a0ad9;
-  border:1px solid #ffffff35;
-  color:white;
-  font-size:11px;
-  font-weight:800;
-  letter-spacing:1px;
-  text-transform:uppercase;
-}
-
-.favorite-btn{
-  width:40px;
-  height:40px;
-  display:grid;
-  place-items:center;
-  border-radius:50%;
-  border:1px solid #ffffff48;
-  position:absolute;
-  right:15px;
-  top:14px;
-  background:#090909bc;
-  backdrop-filter:blur(10px);
-  color:white;
-  font-size:24px;
-  z-index:3;
-  transition:.25s;
-}
-
-.favorite-btn:hover{
-  transform:scale(1.1);
-}
-
-.favorite-btn.saved{
-  background:var(--red);
-  border-color:var(--red);
-}
-
-.vehicle-body{
-  padding:21px;
-}
-
-.brand-line{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-}
-
-.vehicle-brand{
-  color:#ff4657;
-  font-size:11px;
-  font-weight:900;
-  letter-spacing:2px;
-  text-transform:uppercase;
-}
-
-.vehicle-code{
-  color:#777;
-  font-size:11px;
-  letter-spacing:1px;
-}
-
-.vehicle-body h3{
-  margin:6px 0 10px;
-  font-size:27px;
-  font-style:italic;
-  font-weight:900;
-  letter-spacing:-.5px;
-}
-
-.vehicle-description{
-  font-size:13px;
-  line-height:1.65;
-  color:#aaa;
-  min-height:44px;
-}
-
-.specs{
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-  margin:18px 0;
-}
-
-.spec{
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  padding:7px 10px;
-  border:1px solid #323232;
-  background:#222;
-  border-radius:6px;
-  color:#d1d1d1;
-  font-size:11px;
-}
-
-.spec::before{
-  content:"";
-  width:5px;
-  height:5px;
-  background:var(--red);
-  border-radius:50%;
-}
-
-.card-bottom{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  border-top:1px solid #303030;
-  padding-top:18px;
-}
-
-.rate{
-  font-size:14px;
-  font-weight:800;
-}
-
-.rate small{
-  display:block;
-  font-size:11px;
-  font-weight:400;
-  color:#999;
-  margin-top:3px;
-}
-
-.details-btn{
-  color:white;
-  background:linear-gradient(
-    135deg,
-    #ef1028,
-    #b80013
-  );
-  border:none;
-  padding:12px 16px;
-  font-size:12px;
-  border-radius:7px;
-  font-weight:800;
-  transition:.25s;
-}
-
-.details-btn:hover{
-  box-shadow:0 5px 18px #ed10264d;
-  transform:translateY(-2px);
-}
-
+  position:sticky;top:0;z-index:20;
+  background:rgba(10,10,10,.88);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:64px;height:30px}
+.brand-text{display:flex;flex-direction:column;line-height:1.1}
+.brand-text strong{font-size:1rem;letter-spacing:.12em}
+.brand-text strong span{color:var(--red)}
+.brand-text small{font-size:.58rem;letter-spacing:.35em;color:var(--muted);margin-top:3px}
+nav ul{display:flex;gap:30px;list-style:none}
+nav a{font-size:.85rem;color:var(--muted);transition:.2s}
+nav a:hover{color:var(--text)}
+.nav-right{display:flex;align-items:center;gap:8px}
+.fav-btn{
+  display:flex;align-items:center;gap:8px;padding:8px 16px;
+  border:1px solid var(--line);border-radius:999px;font-size:.85rem;transition:.2s;
+}
+.fav-btn:hover,.fav-btn.active{border-color:var(--red)}
+.fav-btn.active{color:var(--red-soft)}
+.fav-btn .count{
+  min-width:20px;height:20px;border-radius:999px;background:var(--red);
+  font-size:.72rem;display:grid;place-items:center;padding:0 6px;color:#fff;
+}
+.menu-btn{display:none;width:40px;height:40px;border:1px solid var(--line);border-radius:50%}
+.menu-btn span{display:block;width:16px;height:1.5px;background:var(--text);margin:4px auto}
+
+/* Hero */
+.hero{padding:72px 0 88px}
+.hero-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(2.3rem,5.4vw,4rem);margin-bottom:22px}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero p{color:var(--muted);max-width:420px;margin-bottom:32px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:flex;gap:40px;margin-top:48px;padding-top:28px;border-top:1px solid var(--line)}
+.stats b{display:block;font-size:1.6rem;font-weight:600}
+.stats span{font-size:.75rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+
+.carousel{position:relative}
+.slide-frame{
+  position:relative;aspect-ratio:4/3;border-radius:var(--radius);
+  overflow:hidden;background:var(--surface);border:1px solid var(--line);
+}
+.slide-frame img{width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+.slide-frame img.fade{opacity:0}
+.slide-info{
+  display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:12px;
+}
+.slide-info strong{display:block;font-weight:600}
+.slide-info small{color:var(--muted)}
+.slide-controls{display:flex;align-items:center;gap:14px}
+.slide-count{font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.circle-btn{
+  width:40px;height:40px;border-radius:50%;border:1px solid var(--line);
+  display:grid;place-items:center;transition:.2s;font-size:1rem;
+}
+.circle-btn:hover{border-color:var(--red);color:var(--red-soft)}
+
+/* Catálogo */
+.catalog{border-top:1px solid var(--line)}
+.section-head{margin-bottom:36px}
+.toolbar{display:flex;flex-direction:column;gap:18px;margin-bottom:28px}
+.search{position:relative;max-width:420px}
+.search input{
+  width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);
+  color:var(--text);padding:12px 0 12px 28px;font:inherit;font-size:.95rem;outline:none;transition:.2s;
+}
+.search input:focus{border-color:var(--red)}
+.search input::placeholder{color:var(--muted)}
+.search svg{position:absolute;left:0;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--muted)}
+.filter-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.filter-label{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);min-width:58px}
+.chip{
+  padding:7px 16px;border:1px solid var(--line);border-radius:999px;
+  font-size:.82rem;color:var(--muted);transition:.2s;
+}
+.chip:hover{color:var(--text);border-color:var(--muted)}
+.chip.active{background:var(--text);color:#0a0a0a;border-color:var(--text)}
+.result-row{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:.82rem;color:var(--muted);margin-bottom:22px;
+}
+.link-btn{color:var(--muted);font-size:.82rem;text-decoration:underline;text-underline-offset:4px}
+.link-btn:hover{color:var(--red-soft)}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 24px}
+.card{cursor:pointer}
+.card-img{
+  position:relative;aspect-ratio:4/3;border-radius:var(--radius);
+  overflow:hidden;background:var(--surface);border:1px solid var(--line);transition:.25s;
+}
+.card:hover .card-img{border-color:var(--red)}
+.card-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .card-img img{transform:scale(1.04)}
+.card-img.noimg::after{
+  content:"Foto no disponible";position:absolute;inset:0;display:grid;place-items:center;
+  color:var(--muted);font-size:.85rem;
+}
+.heart{
+  position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;
+  background:rgba(10,10,10,.65);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  display:grid;place-items:center;transition:.2s;
+}
+.heart svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2}
+.heart:hover{background:rgba(10,10,10,.9)}
+.heart.on svg{fill:var(--red);stroke:var(--red)}
+.card-body{padding:16px 2px 0;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.card-brand{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-bottom:2px}
+.card-title{font-size:1.1rem;font-weight:600}
+.card-meta{font-size:.82rem;color:var(--muted)}
+.card-code{font-size:.72rem;color:var(--muted);letter-spacing:.1em;padding-top:4px}
 .empty{
-  padding:60px 20px;
-  text-align:center;
-  color:#aaa;
-  border:1px dashed #444;
-  border-radius:15px;
+  grid-column:1/-1;text-align:center;padding:64px 0;color:var(--muted);
+  border:1px dashed var(--line);border-radius:var(--radius);
 }
 
-.catalog-note{
-  font-size:12px;
-  color:#888;
-  margin-top:25px;
-}
+/* Pasos */
+.steps{border-top:1px solid var(--line)}
+.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:40px}
+.step .num{font-size:.8rem;color:var(--red);letter-spacing:.15em;margin-bottom:14px;display:block}
+.step h3{font-size:1.15rem;margin-bottom:8px}
+.step p{color:var(--muted);font-size:.92rem}
 
-/* ===================================
-   PASOS DE ALQUILER
-=================================== */
+/* Info */
+.info{border-top:1px solid var(--line)}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.info ul{list-style:none}
+.info li{padding:16px 0;border-bottom:1px solid var(--line);display:flex;gap:14px;font-size:.95rem}
+.info li:first-child{padding-top:0}
+.info li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--red);margin-top:10px}
 
-.steps{
-  padding:85px 0;
-  background:linear-gradient(
-    150deg,
-    #111,
-    #090909
-  );
-  border-top:1px solid #252525;
-  scroll-margin-top:90px;
-}
+/* Footer */
+footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-size:.82rem}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
 
-.steps-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:22px;
-  margin-top:40px;
-}
-
-.step{
-  padding:30px;
-  border:1px solid #292929;
-  border-radius:14px;
-  background:#161616;
-  position:relative;
-  overflow:hidden;
-}
-
-.step::after{
-  content:"";
-  position:absolute;
-  right:-30px;
-  top:-45px;
-  width:140px;
-  height:140px;
-  border:20px solid #ffffff03;
-  border-radius:50%;
-}
-
-.step-number{
-  display:inline-flex;
-  justify-content:center;
-  align-items:center;
-  color:white;
-  font-size:25px;
-  font-weight:900;
-  font-style:italic;
-  width:63px;
-  height:63px;
-  background:linear-gradient(
-    135deg,
-    #ef1028,
-    #9c0011
-  );
-  border:3px solid #f43b4e;
-  border-radius:13px;
-  transform:skewX(-7deg);
-}
-
-.step h3{
-  margin:22px 0 12px;
-  font-size:20px;
-}
-
-.step p{
-  color:#aaa;
-  font-size:14px;
-  line-height:1.7;
-}
-
-/* ===================================
-   INFORMACIÓN
-=================================== */
-
-.information{
-  padding:70px 0;
-  scroll-margin-top:90px;
-}
-
-.info-panel{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:30px;
-  padding:40px;
-  border:1px solid #482027;
-  border-radius:15px;
-  background:
-    radial-gradient(
-      ellipse at right,
-      #ed102622,
-      transparent 60%
-    ),
-    #141414;
-}
-
-.info-panel h2{
-  font-size:32px;
-  font-style:italic;
-  font-weight:900;
-  margin-bottom:12px;
-}
-
-.info-panel p{
-  line-height:1.7;
-  color:#b9b9b9;
-  font-size:14px;
-  max-width:700px;
-}
-
-.info-panel .primary-btn{
-  flex-shrink:0;
-}
-
-/* ===================================
-   VENTANA DE VEHÍCULOS
-=================================== */
-
+/* Diálogo */
 dialog{
-  margin:auto;
-  width:min(540px,92%);
-  max-height:90vh;
-  overflow:auto;
-  background:#151515;
-  border:1px solid #393939;
-  color:white;
-  border-radius:18px;
-  padding:0;
+  margin:auto;width:min(860px,calc(100% - 28px));max-height:92vh;overflow:auto;
+  background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:0;
 }
-
-dialog::backdrop{
-  background:#000d;
-  backdrop-filter:blur(7px);
+dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(3px)}
+.dlg{display:grid;grid-template-columns:1.1fr 1fr}
+.dlg-img{background:var(--surface);min-height:300px;position:relative}
+.dlg-img img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.dlg-body{padding:34px 30px;display:flex;flex-direction:column}
+.dlg-body h3{font-size:1.8rem;margin-bottom:12px}
+.dlg-body p{color:var(--muted);font-size:.92rem;margin-bottom:22px}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px;margin-bottom:26px;padding:20px 0;border-block:1px solid var(--line)}
+.specs small{display:block;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.specs b{font-weight:600;font-size:.95rem}
+.dlg-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+.close{
+  position:absolute;top:12px;right:12px;z-index:2;width:36px;height:36px;border-radius:50%;
+  background:rgba(10,10,10,.7);border:1px solid var(--line);display:grid;place-items:center;font-size:1.1rem;
 }
+.close:hover{border-color:var(--red)}
 
-.modal-photo{
-  position:relative;
-  min-height:180px;
-  background:#202020;
+/* Responsive */
+@media (max-width:920px){
+  .hero-grid,.info-grid{grid-template-columns:1fr;gap:40px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .steps-grid{grid-template-columns:1fr;gap:28px}
 }
-
-.modal-photo img{
-  width:100%;
-  height:auto;
-  max-height:340px;
-  display:block;
-  object-fit:cover;
-}
-
-.close-dialog{
-  position:absolute;
-  right:15px;
-  top:15px;
-  background:#080808d9;
-  color:white;
-  font-size:25px;
-  width:39px;
-  height:39px;
-  border:1px solid #ffffff55;
-  border-radius:50%;
-  z-index:3;
-}
-
-.modal-content{
-  padding:25px;
-}
-
-.modal-content h2{
-  font-size:32px;
-  font-style:italic;
-  margin:7px 0 12px;
-}
-
-.modal-content p{
-  color:#aaa;
-  font-size:14px;
-  margin:12px 0 17px;
-}
-
-.modal-row{
-  display:flex;
-  justify-content:space-between;
-  gap:15px;
-  border-bottom:1px solid #303030;
-  padding:13px 0;
-  font-size:14px;
-}
-
-.modal-row span{
-  color:#aaa;
-}
-
-.modal-content .primary-btn{
-  width:100%;
-}
-
-/* ===================================
-   PIE DE PÁGINA
-=================================== */
-
-footer{
-  background:#050505;
-  padding:48px 0 28px;
-  border-top:1px solid #252525;
-}
-
-.footer-main{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:30px;
-  margin-bottom:30px;
-}
-
-.footer-links{
-  display:flex;
-  flex-wrap:wrap;
-  gap:25px;
-}
-
-.footer-links a{
-  color:#aaa;
-  font-size:13px;
-}
-
-.footer-links a:hover{
-  color:var(--red-light);
-}
-
-.footer-bottom{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:20px;
-  padding-top:24px;
-  border-top:1px solid #252525;
-  font-size:12px;
-  color:#888;
-}
-
-.photo-error{
-  display:grid;
-  place-items:center;
-  min-height:180px;
-  height:100%;
-  background:#191919;
-  color:#aaa;
-  font-size:14px;
-  padding:20px;
-  text-align:center;
-}
-
-/* ===================================
-   RESPONSIVE
-=================================== */
-
-@media(max-width:1050px){
-
+@media (max-width:720px){
+  section{padding:64px 0}
+  .hero{padding:44px 0 64px}
+  .menu-btn{display:block}
   nav{
-    gap:16px;
+    position:absolute;top:68px;left:0;right:0;background:var(--bg);
+    border-bottom:1px solid var(--line);display:none;
   }
-
-  .mo-logo{
-    width:94px;
-  }
-
-  .logo-name{
-    font-size:22px;
-  }
-
-  .logo-caption{
-    font-size:9px;
-  }
-
-  .hero-content{
-    gap:30px;
-  }
-
-  .vehicle-grid{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-  }
-
+  nav.open{display:block}
+  nav ul{flex-direction:column;gap:0;padding:8px 20px 16px}
+  nav li a{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
+  .brand-text small{display:none}
+  .fav-btn .label{display:none}
+  .grid{grid-template-columns:1fr}
+  .dlg{grid-template-columns:1fr}
+  .dlg-img{min-height:240px}
+  .stats{gap:28px}
+  .filter-label{width:100%}
 }
-
-@media(max-width:900px){
-
-  .menu-button{
-    display:block;
-  }
-
-  nav{
-    display:none;
-    position:absolute;
-    top:100%;
-    left:0;
-    right:0;
-    padding:15px;
-    background:#141414;
-    border:1px solid #333;
-    border-radius:10px;
-    box-shadow:0 20px 35px #000a;
-    align-items:stretch;
-    flex-direction:column;
-    gap:0;
-  }
-
-  nav.open{
-    display:flex;
-  }
-
-  nav a{
-    padding:15px;
-    border-bottom:1px solid #292929;
-  }
-
-  nav a::after{
-    display:none;
-  }
-
-  .hero-content{
-    grid-template-columns:1fr;
-    padding:65px 0;
-  }
-
-  .hero{
-    min-height:auto;
-  }
-
-  .hero-description{
-    max-width:620px;
-  }
-
-  .hero-showcase{
-    margin-top:15px;
-  }
-
-  .hero-image{
-    aspect-ratio:1.6;
-  }
-
-  .steps-grid{
-    grid-template-columns:1fr;
-  }
-
-  .info-panel{
-    flex-direction:column;
-    align-items:flex-start;
-  }
-
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
 }
-
-@media(max-width:650px){
-
-  .navbar{
-    min-height:72px;
-    gap:8px;
-  }
-
-  .logo{
-    gap:8px;
-  }
-
-  .mo-logo{
-    width:78px;
-  }
-
-  .logo-name{
-    font-size:19px;
-  }
-
-  .logo-caption{
-    font-size:8px;
-    letter-spacing:2.8px;
-  }
-
-  .favorite-nav{
-    padding:10px 12px;
-  }
-
-  .favorite-word{
-    display:none;
-  }
-
-  .hero-content{
-    padding:48px 0;
-  }
-
-  .hero h1{
-    font-size:clamp(42px,10vw,64px);
-    letter-spacing:-2px;
-  }
-
-  .hero-description{
-    font-size:15px;
-  }
-
-  .hero-label{
-    font-size:10px;
-    letter-spacing:1.2px;
-  }
-
-  .hero-stat strong{
-    font-size:25px;
-  }
-
-  .hero-stat span{
-    font-size:10px;
-  }
-
-  .hero-stats{
-    gap:20px;
-  }
-
-  .hero-stat:not(:last-child){
-    padding-right:20px;
-  }
-
-  .hero-image{
-    aspect-ratio:1.35;
-  }
-
-  .hero-image-content h2{
-    font-size:29px;
-  }
-
-  .hero-image-content{
-    bottom:20px;
-    left:20px;
-  }
-
-  .vehicle-grid{
-    grid-template-columns:1fr;
-    gap:20px;
-  }
-
-  .filters{
-    grid-template-columns:1fr 1fr;
-    gap:12px;
-    padding:16px;
-  }
-
-  .search-group{
-    grid-column:1/-1;
-  }
-
-  .filter-group select,
-  .filter-group input{
-    font-size:14px;
-  }
-
-  .filter-group label{
-    font-size:10px;
-  }
-
-  .catalog{
-    padding:55px 0;
-  }
-
-  .primary-btn,
-  .secondary-btn{
-    font-size:13px;
-    padding:14px 17px;
-  }
-
-  .road{
-    height:41px;
-  }
-
-  .steps{
-    padding:55px 0;
-  }
-
-  .step{
-    padding:23px;
-  }
-
-  .information{
-    padding:45px 0;
-  }
-
-  .info-panel{
-    padding:24px;
-  }
-
-  .info-panel h2{
-    font-size:26px;
-  }
-
-  .footer-main,
-  .footer-bottom{
-    flex-direction:column;
-    align-items:flex-start;
-  }
-
-  .footer-links{
-    gap:15px;
-  }
-
-}
-
-@media(max-width:360px){
-
-  .mo-logo{
-    width:65px;
-  }
-
-  .logo-name{
-    font-size:16px;
-  }
-
-  .logo-caption{
-    letter-spacing:2px;
-  }
-
-  .header-actions{
-    gap:6px;
-  }
-
-  .hero-stats{
-    gap:12px;
-  }
-
-}
-
-@media(prefers-reduced-motion:reduce){
-
-  *{
-    animation:none!important;
-    transition:none!important;
-    scroll-behavior:auto!important;
-  }
-
-}
-
 </style>
-
 </head>
-
 <body>
 
-<!-- ===================================
-     DISEÑO DEL LOGO MO
-=================================== -->
-
-<svg
-  xmlns="http://www.w3.org/2000/svg"
-  width="0"
-  height="0"
-  style="position:absolute"
-  aria-hidden="true">
-
-  <defs>
-
-    <linearGradient id="logoRed"
-      x1="0%" y1="0%"
-      x2="100%" y2="100%">
-
-      <stop offset="0%" stop-color="#ff4b5c"/>
-      <stop offset="45%" stop-color="#ed1026"/>
-      <stop offset="100%" stop-color="#99000f"/>
-
-    </linearGradient>
-
-    <linearGradient id="logoMetal"
-      x1="0%" y1="0%"
-      x2="100%" y2="100%">
-
-      <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="35%" stop-color="#a8aeb5"/>
-      <stop offset="55%" stop-color="#f0f1f4"/>
-      <stop offset="100%" stop-color="#555964"/>
-
-    </linearGradient>
-
-    <radialGradient id="logoTire">
-
-      <stop offset="0%" stop-color="#060606"/>
-      <stop offset="65%" stop-color="#1b1b1b"/>
-      <stop offset="88%" stop-color="#343434"/>
-      <stop offset="100%" stop-color="#090909"/>
-
-    </radialGradient>
-
-    <!-- Radio del aro -->
-
-    <path
-      id="logoSpoke"
-      d="M-4 -5
-         L-8 -23
-         L-3 -28
-         L4 -28
-         L7 -23
-         L4 -5 Z"
-      fill="url(#logoMetal)"
-      stroke="#444"
-      stroke-width="1"/>
-
-    <!-- Logo completo -->
-
-    <symbol id="moneroLogo" viewBox="0 0 235 112">
-
-      <!-- Líneas de velocidad -->
-
-      <g transform="skewX(-12)">
-
-        <path
-          d="M17 28 H68"
-          stroke="#ed1026"
-          stroke-width="5"
-          stroke-linecap="round"/>
-
-        <path
-          d="M14 41 H60"
-          stroke="#ed1026"
-          stroke-width="3"
-          opacity=".8"
-          stroke-linecap="round"/>
-
-        <path
-          d="M12 54 H48"
-          stroke="#ed1026"
-          stroke-width="2"
-          opacity=".5"
-          stroke-linecap="round"/>
-
-      </g>
-
-      <!-- Letra M deportiva -->
-
-      <path
-        d="M12 98
-           L39 14
-           L66 14
-           L81 55
-           L117 14
-           L147 14
-           L119 98
-           L92 98
-           L107 51
-           L77 84
-           L67 84
-           L54 49
-           L39 98 Z"
-        fill="url(#logoRed)"
-        stroke="#ff3548"
-        stroke-width="1.2"
-        stroke-linejoin="round"/>
-
-      <!-- Reflejo de la M -->
-
-      <path
-        d="M43 18 H63 L77 57"
-        fill="none"
-        stroke="#ff8590"
-        stroke-width="2.2"
-        opacity=".65"/>
-
-      <path
-        d="M118 18 H141"
-        fill="none"
-        stroke="#ff8693"
-        stroke-width="2.2"
-        opacity=".65"/>
-
-      <!-- Líneas de carretera en la M -->
-
-      <path
-        d="M28 92 L50 24"
-        stroke="#fff"
-        stroke-width="2.7"
-        stroke-dasharray="8 6"
-        opacity=".95"/>
-
-      <!-- Letra O en forma de neumático -->
-
-      <g transform="translate(179 56)">
-
-        <!-- Borde de la goma -->
-
-        <circle
-          r="50"
-          fill="#080808"
-          stroke="#515151"
-          stroke-width="2"/>
-
-        <circle
-          r="47"
-          fill="url(#logoTire)"
-          stroke="#111"
-          stroke-width="2"/>
-
-        <!-- Dibujo exterior del neumático -->
-
-        <circle
-          r="46"
-          fill="none"
-          stroke="#626262"
-          stroke-width="4"
-          stroke-dasharray="5 4"/>
-
-        <circle
-          r="41"
-          fill="none"
-          stroke="#101010"
-          stroke-width="3"
-          stroke-dasharray="7 3"/>
-
-        <circle
-          r="38"
-          fill="none"
-          stroke="#454545"
-          stroke-width="1.5"/>
-
-        <!-- Aro rojo -->
-
-        <circle
-          r="34"
-          fill="#0b0b0b"
-          stroke="#ed1026"
-          stroke-width="3"/>
-
-        <!-- Aro metálico -->
-
-        <circle
-          r="30"
-          fill="#191919"
-          stroke="url(#logoMetal)"
-          stroke-width="3"/>
-
-        <!-- Disco de freno -->
-
-        <circle
-          r="22"
-          fill="#3d3d3d"
-          stroke="#252525"
-          stroke-width="2"/>
-
-        <circle
-          r="18"
-          fill="none"
-          stroke="#111"
-          stroke-width="3"
-          stroke-dasharray="2 4"/>
-
-        <!-- Caliper rojo -->
-
-        <rect
-          x="11"
-          y="-15"
-          width="9"
-          height="28"
-          rx="3"
-          fill="#ed1026"/>
-
-        <!-- Radios del aro -->
-
-        <use href="#logoSpoke"/>
-
-        <use href="#logoSpoke"
-          transform="rotate(72)"/>
-
-        <use href="#logoSpoke"
-          transform="rotate(144)"/>
-
-        <use href="#logoSpoke"
-          transform="rotate(216)"/>
-
-        <use href="#logoSpoke"
-          transform="rotate(288)"/>
-
-        <!-- Centro de la goma -->
-
-        <circle
-          r="10"
-          fill="#111"
-          stroke="url(#logoMetal)"
-          stroke-width="2"/>
-
-        <circle
-          r="6"
-          fill="url(#logoRed)"/>
-
-        <!-- Brillo superior -->
-
-        <path
-          d="M-35 -25
-             A43 43 0 0 1 28 -33"
-          fill="none"
-          stroke="#fff"
-          stroke-width="2"
-          stroke-linecap="round"
-          opacity=".35"/>
-
-      </g>
-
-    </symbol>
-
-  </defs>
-
+<!-- Logo MO: la O es una goma -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="moneroLogo" viewBox="0 0 128 60">
+    <!-- M -->
+    <polyline points="6,50 6,10 26,36 46,10 46,50" fill="none" stroke="#f2f2f2" stroke-width="6" stroke-linejoin="miter" stroke-linecap="butt"/>
+    <!-- O (goma) -->
+    <circle cx="92" cy="30" r="25" fill="none" stroke="#f2f2f2" stroke-width="2" stroke-dasharray="3 3"/>
+    <circle cx="92" cy="30" r="21" fill="none" stroke="#2a2a2a" stroke-width="8"/>
+    <circle cx="92" cy="30" r="21" fill="none" stroke="#f2f2f2" stroke-width="1.5" opacity=".5"/>
+    <circle cx="92" cy="30" r="14" fill="none" stroke="#ed1026" stroke-width="3"/>
+    <g stroke="#f2f2f2" stroke-width="2" stroke-linecap="round">
+      <line x1="92" y1="30" x2="92" y2="18"/>
+      <line x1="92" y1="30" x2="103.4" y2="26.3"/>
+      <line x1="92" y1="30" x2="99" y2="39.7"/>
+      <line x1="92" y1="30" x2="85" y2="39.7"/>
+      <line x1="92" y1="30" x2="80.6" y2="26.3"/>
+    </g>
+    <circle cx="92" cy="30" r="3.5" fill="#ed1026"/>
+  </symbol>
 </svg>
 
-<!-- ===================================
-     ENCABEZADO
-=================================== -->
-
 <header>
-
-  <div class="container navbar">
-
-    <a href="#inicio" class="logo"
-       aria-label="Monero Rent a Car">
-
-      <svg class="mo-logo"
-           viewBox="0 0 235 112"
-           aria-hidden="true">
-
-        <use href="#moneroLogo"/>
-
-      </svg>
-
-      <div class="logo-text">
-
-        <div class="logo-name">
-          MON<span>ERO</span>
-        </div>
-
-        <div class="logo-caption">
-          RENT A CAR
-        </div>
-
-      </div>
-
+  <div class="wrap nav">
+    <a href="#inicio" class="brand" aria-label="Monero Rent a Car">
+      <svg viewBox="0 0 128 60" aria-hidden="true"><use href="#moneroLogo"/></svg>
+      <span class="brand-text">
+        <strong>MON<span>ERO</span></strong>
+        <small>RENT A CAR</small>
+      </span>
     </a>
 
-    <nav id="menu">
-
-      <a href="#inicio">Inicio</a>
-
-      <a href="#flota">Vehículos</a>
-
-      <a href="#alquiler">Cómo alquilar</a>
-
-      <a href="#informacion">Información</a>
-
+    <nav id="mainNav" aria-label="Principal">
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#vehiculos">Vehículos</a></li>
+        <li><a href="#como-alquilar">Cómo alquilar</a></li>
+        <li><a href="#informacion">Información</a></li>
+      </ul>
     </nav>
 
-    <div class="header-actions">
-
-      <button
-        class="favorite-nav"
-        id="favoritesToggle"
-        aria-label="Mostrar favoritos"
-        aria-pressed="false">
-
-        <span class="favorite-symbol">♡</span>
-
-        <span class="favorite-word">Favoritos</span>
-
-        <span id="favoriteCount">0</span>
-
+    <div class="nav-right">
+      <button class="fav-btn" id="favToggle" type="button" aria-pressed="false">
+        <span aria-hidden="true">♥</span><span class="label">Favoritos</span>
+        <span class="count" id="favCount">0</span>
       </button>
-
-      <button
-        class="menu-button"
-        id="menuButton"
-        aria-label="Abrir menú"
-        aria-expanded="false">
-
-        ☰
-
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
       </button>
-
     </div>
-
   </div>
-
 </header>
 
 <main>
-
-<!-- ===================================
-     PORTADA
-=================================== -->
-
-<section class="hero" id="inicio">
-
-  <div class="container hero-content">
-
-    <div class="hero-copy">
-
-      <div class="hero-label">
-        República Dominicana
+  <!-- Inicio -->
+  <section class="hero" id="inicio">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Hyundai · Kia</p>
+        <h1>Tu ruta.<br>Tu estilo.<br><em>Monero.</em></h1>
+        <p>Alquiler de vehículos Hyundai y Kia. Elige tu modelo, revisa los detalles y consulta tu tarifa.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#vehiculos">Ver vehículos</a>
+          <a class="btn" href="#como-alquilar">Cómo alquilar</a>
+        </div>
+        <div class="stats">
+          <div><b>10</b><span>Modelos</span></div>
+          <div><b>02</b><span>Marcas</span></div>
+          <div><b>03</b><span>Categorías</span></div>
+        </div>
       </div>
 
-      <h1>
-        TU RUTA.<br>
-        TU ESTILO.<br>
-        <span class="red">MONERO.</span>
-      </h1>
+      <div class="carousel" id="carousel">
+        <div class="slide-frame"><img id="heroImage" alt="Vehículo destacado"></div>
+        <div class="slide-info">
+          <div>
+            <strong id="heroName"></strong>
+            <small id="heroMeta"></small>
+          </div>
+          <div class="slide-controls">
+            <span class="slide-count" id="heroCount"></span>
+            <button class="circle-btn" id="prevBtn" type="button" aria-label="Anterior">←</button>
+            <button class="circle-btn" id="nextBtn" type="button" aria-label="Siguiente">→</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-      <p class="hero-description">
-
-        La carretera te espera.
-        Descubre el vehículo ideal para recorrer
-        República Dominicana y disfrutar de cada
-        kilómetro a tu manera.
-
-      </p>
-
-      <div class="hero-buttons">
-
-        <a href="#flota" class="primary-btn">
-          Explorar vehículos →
-        </a>
-
-        <a href="#alquiler" class="secondary-btn">
-          Cómo alquilar
-        </a>
-
+  <!-- Catálogo -->
+  <section class="catalog" id="vehiculos">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Flota</p>
+        <h2>Nuestros vehículos</h2>
       </div>
 
-      <div class="hero-stats">
-
-        <div class="hero-stat">
-
-          <strong>10</strong>
-
-          <span>Modelos</span>
-
-        </div>
-
-        <div class="hero-stat">
-
-          <strong>02</strong>
-
-          <span>Marcas</span>
-
-        </div>
-
-        <div class="hero-stat">
-
-          <strong>03</strong>
-
-          <span>Categorías</span>
-
-        </div>
-
+      <div class="toolbar">
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+          <input id="searchInput" type="search" placeholder="Buscar modelo, marca o tipo" autocomplete="off">
+        </label>
+        <div class="filter-row"><span class="filter-label">Marca</span><div id="brandFilters" class="filter-row"></div></div>
+        <div class="filter-row"><span class="filter-label">Tipo</span><div id="typeFilters" class="filter-row"></div></div>
       </div>
 
-    </div>
-
-    <!-- CARRUSEL DE FOTOGRAFÍAS -->
-
-    <div class="hero-showcase">
-
-      <div class="speed-line one"></div>
-      <div class="speed-line two"></div>
-      <div class="speed-line three"></div>
-
-      <div class="hero-image">
-
-        <img
-          id="heroImage"
-          src="./hyundai-tucson.jpg"
-          alt="Hyundai Tucson"
-          fetchpriority="high">
-
-        <span class="hero-image-tag">
-          MODELO DESTACADO
-        </span>
-
-        <div class="hero-image-content">
-
-          <small id="heroBrand">
-            HYUNDAI
-          </small>
-
-          <h2 id="heroModel">
-            Tucson
-          </h2>
-
-        </div>
-
+      <div class="result-row">
+        <span id="resultCount"></span>
+        <button class="link-btn" id="clearBtn" type="button">Limpiar filtros</button>
       </div>
 
-      <div class="showcase-control">
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
 
-        <div class="slide-count">
-
-          <strong id="currentSlide">01</strong>
-          / 10
-
-        </div>
-
-        <div class="slide-buttons">
-
-          <button
-            id="previousSlide"
-            aria-label="Vehículo anterior">
-
-            ←
-
-          </button>
-
-          <button
-            id="nextSlide"
-            aria-label="Vehículo siguiente">
-
-            →
-
-          </button>
-
-        </div>
-
+  <!-- Pasos -->
+  <section class="steps" id="como-alquilar">
+    <div class="wrap">
+      <p class="eyebrow">Proceso</p>
+      <h2>Cómo alquilar</h2>
+      <div class="steps-grid">
+        <div class="step"><span class="num">01</span><h3>Elige tu vehículo</h3><p>Usa los filtros y el buscador para encontrar el modelo que mejor se adapta a tu viaje.</p></div>
+        <div class="step"><span class="num">02</span><h3>Revisa los detalles</h3><p>Consulta categoría, capacidad de pasajeros y guarda tus favoritos para comparar.</p></div>
+        <div class="step"><span class="num">03</span><h3>Consulta tu tarifa</h3><p>Contáctanos con el código del vehículo y confirmamos disponibilidad y precio.</p></div>
       </div>
-
     </div>
-
-  </div>
-
-</section>
-
-<!-- CARRETERA DECORATIVA -->
-
-<div class="road" aria-hidden="true">
-
-  <div class="road-center"></div>
-
-  <div class="road-light"></div>
-
-</div>
-
-<!-- ===================================
-     FLOTA DE VEHÍCULOS
-=================================== -->
-
-<section class="catalog container" id="flota">
-
-  <div class="section-label">
-
-    Monero Rent a Car
-
-  </div>
-
-  <h2 class="section-title">
-
-    Explora nuestra
-    <span class="red">flota.</span>
-
-  </h2>
-
-  <p class="section-description">
-
-    Desde sedanes para la ciudad hasta SUV
-    para tus próximas aventuras.
-    Selecciona el vehículo que mejor se adapte a ti.
-
-  </p>
-
-  <div class="filters">
-
-    <div class="filter-group">
-
-      <label for="brandFilter">
-
-        Marca del vehículo
-
-      </label>
-
-      <select id="brandFilter">
-
-        <option value="all">
-          Todas las marcas
-        </option>
-
-        <option value="Hyundai">
-          Hyundai
-        </option>
-
-        <option value="Kia">
-          Kia
-        </option>
-
-      </select>
-
-    </div>
-
-    <div class="filter-group">
-
-      <label for="typeFilter">
-
-        Tipo de vehículo
-
-      </label>
-
-      <select id="typeFilter">
-
-        <option value="all">
-          Todos los tipos
-        </option>
-
-        <option value="SUV">
-          SUV
-        </option>
-
-        <option value="Sedán">
-          Sedán
-        </option>
-
-        <option value="Miniván">
-          Miniván
-        </option>
-
-      </select>
-
-    </div>
-
-    <div class="filter-group search-group">
-
-      <label for="search">
-
-        Buscar modelo
-
-      </label>
-
-      <input
-        id="search"
-        type="search"
-        placeholder="Tucson, Elantra, Sportage...">
-
-    </div>
-
-  </div>
-
-  <div class="catalog-info">
-
-    <span
-      id="resultCount"
-      aria-live="polite">
-    </span>
-
-    <button
-      class="clear-filters"
-      id="clearFilters">
-
-      Limpiar filtros
-
-    </button>
-
-  </div>
-
-  <div
-    class="vehicle-grid"
-    id="vehicleGrid">
-  </div>
-
-  <div class="empty" id="empty" hidden>
-
-    No encontramos vehículos con estos filtros.
-
-  </div>
-
-  <p class="catalog-note">
-
-    * Las fotografías, capacidades y especificaciones
-    son de referencia y pueden variar según la unidad
-    disponible.
-
-  </p>
-
-</section>
-
-<!-- ===================================
-     PROCESO DE ALQUILER
-=================================== -->
-
-<section class="steps" id="alquiler">
-
-  <div class="container">
-
-    <div class="section-label">
-
-      La ruta comienza aquí
-
-    </div>
-
-    <h2 class="section-title">
-
-      Tu alquiler en
-      <span class="red">3 pasos.</span>
-
-    </h2>
-
-    <div class="steps-grid">
-
-      <article class="step">
-
-        <div class="step-number">
-          01
-        </div>
-
-        <h3>Elige tu vehículo</h3>
-
-        <p>
-
-          Explora los modelos Hyundai y Kia
-          y encuentra la opción ideal para
-          tus recorridos.
-
+  </section>
+
+  <!-- Información -->
+  <section class="info" id="informacion">
+    <div class="wrap info-grid">
+      <div>
+        <p class="eyebrow">Información</p>
+        <h2>Alquila con claridad</h2>
+        <p class="muted" style="margin-top:16px;max-width:380px">
+          Tarifas, requisitos y datos de contacto se publicarán aquí muy pronto.
         </p>
-
-      </article>
-
-      <article class="step">
-
-        <div class="step-number">
-          02
-        </div>
-
-        <h3>Consulta disponibilidad</h3>
-
-        <p>
-
-          Confirma las fechas de tu viaje,
-          el lugar de entrega y las tarifas
-          correspondientes.
-
-        </p>
-
-      </article>
-
-      <article class="step">
-
-        <div class="step-number">
-          03
-        </div>
-
-        <h3>Comienza tu ruta</h3>
-
-        <p>
-
-          Revisa las condiciones de alquiler,
-          confirma tu reserva y prepárate
-          para disfrutar del camino.
-
-        </p>
-
-      </article>
-
+      </div>
+      <ul>
+        <li>Vehículos Hyundai y Kia en distintas categorías.</li>
+        <li>SUV, sedanes y miniván para toda ocasión.</li>
+        <li>Guarda tus favoritos y compáralos con calma.</li>
+        <li>Tarifas disponibles bajo consulta.</li>
+      </ul>
     </div>
-
-  </div>
-
-</section>
-
-<!-- ===================================
-     INFORMACIÓN
-=================================== -->
-
-<section
-  class="information container"
-  id="informacion">
-
-  <div class="info-panel">
-
-    <div>
-
-      <h2>
-
-        ¿LISTO PARA
-        <span class="red">TU VIAJE?</span>
-
-      </h2>
-
-      <p>
-
-        Explora el catálogo de demostración de
-        Monero Rent a Car. La disponibilidad,
-        los precios, las coberturas y los requisitos
-        deben confirmarse antes de alquilar.
-
-      </p>
-
-    </div>
-
-    <a href="#flota" class="primary-btn">
-
-      Ver vehículos →
-
-    </a>
-
-  </div>
-
-</section>
-
+  </section>
 </main>
 
-<!-- ===================================
-     PIE DE PÁGINA
-=================================== -->
-
 <footer>
-
-  <div class="container">
-
-    <div class="footer-main">
-
-      <a href="#inicio" class="logo">
-
-        <svg
-          class="mo-logo"
-          viewBox="0 0 235 112"
-          aria-hidden="true">
-
-          <use href="#moneroLogo"/>
-
-        </svg>
-
-        <div class="logo-text">
-
-          <div class="logo-name">
-
-            MON<span>ERO</span>
-
-          </div>
-
-          <div class="logo-caption">
-
-            RENT A CAR
-
-          </div>
-
-        </div>
-
-      </a>
-
-      <div class="footer-links">
-
-        <a href="#inicio">Inicio</a>
-
-        <a href="#flota">Vehículos</a>
-
-        <a href="#alquiler">Cómo alquilar</a>
-
-        <a href="#informacion">Información</a>
-
-      </div>
-
-    </div>
-
-    <div class="footer-bottom">
-
-      <span>
-
-        © <span id="year"></span>
-        Monero Rent a Car
-
-      </span>
-
-      <span>
-
-        República Dominicana
-
-      </span>
-
-      <span>
-
-        Tu ruta. Tu estilo. Monero.
-
-      </span>
-
-    </div>
-
+  <div class="wrap foot">
+    <a href="#inicio" class="brand" aria-label="Monero Rent a Car">
+      <svg viewBox="0 0 128 60" aria-hidden="true" style="width:52px;height:24px"><use href="#moneroLogo"/></svg>
+      <span class="brand-text"><strong>MON<span>ERO</span></strong></span>
+    </a>
+    <span>© <span id="year"></span> Monero Rent a Car · República Dominicana</span>
   </div>
-
 </footer>
 
-<!-- ===================================
-     VENTANA DE DETALLES
-=================================== -->
-
-<dialog id="vehicleDialog">
-
-  <div class="modal-photo">
-
-    <button
-      class="close-dialog"
-      id="closeDialog"
-      aria-label="Cerrar información">
-
-      ×
-
-    </button>
-
-    <img id="modalImage" alt="">
-
+<!-- Detalles -->
+<dialog id="vehicleDialog" aria-label="Detalles del vehículo">
+  <div class="dlg">
+    <div class="dlg-img"><img id="dlgImg" alt=""><button class="close" id="dlgClose" type="button" aria-label="Cerrar">✕</button></div>
+    <div class="dlg-body">
+      <p class="eyebrow" id="dlgBrand" style="margin-bottom:8px"></p>
+      <h3 id="dlgName"></h3>
+      <p id="dlgDesc"></p>
+      <div class="specs">
+        <div><small>Código</small><b id="dlgCode"></b></div>
+        <div><small>Categoría</small><b id="dlgType"></b></div>
+        <div><small>Asientos</small><b id="dlgSeats"></b></div>
+        <div><small>Tarifa</small><b>Consultar tarifa</b></div>
+      </div>
+      <div class="dlg-actions">
+        <button class="btn primary" id="dlgFav" type="button">Guardar en favoritos</button>
+        <button class="btn" id="dlgClose2" type="button">Cerrar</button>
+      </div>
+    </div>
   </div>
-
-  <div
-    class="modal-content"
-    id="modalContent">
-  </div>
-
 </dialog>
 
 <script>
-
-"use strict";
-
-/* ===================================
-   CATÁLOGO DE VEHÍCULOS
-=================================== */
-
-const vehicles = [
-
-  {
-    id:"hyundai-tucson",
-    brand:"Hyundai",
-    model:"Tucson",
-    type:"SUV",
-    seats:5,
-    description:"Una SUV moderna y versátil para disfrutar de la ciudad y la carretera."
-  },
-
-  {
-    id:"hyundai-santa-fe",
-    brand:"Hyundai",
-    model:"Santa Fe",
-    type:"SUV",
-    seats:7,
-    description:"Espacio, comodidad y diseño para tus viajes familiares."
-  },
-
-  {
-    id:"hyundai-creta",
-    brand:"Hyundai",
-    model:"Creta",
-    type:"SUV",
-    seats:5,
-    description:"Una SUV compacta para moverte con comodidad por la ciudad."
-  },
-
-  {
-    id:"hyundai-elantra",
-    brand:"Hyundai",
-    model:"Elantra",
-    type:"Sedán",
-    seats:5,
-    description:"Un sedán de diseño deportivo para tus recorridos diarios."
-  },
-
-  {
-    id:"hyundai-sonata",
-    brand:"Hyundai",
-    model:"Sonata",
-    type:"Sedán",
-    seats:5,
-    description:"Elegancia y comodidad para viajes de negocios o placer."
-  },
-
-  {
-    id:"kia-sportage",
-    brand:"Kia",
-    model:"Sportage",
-    type:"SUV",
-    seats:5,
-    description:"Diseño moderno y versatilidad para explorar nuevos destinos."
-  },
-
-  {
-    id:"kia-sorento",
-    brand:"Kia",
-    model:"Sorento",
-    type:"SUV",
-    seats:7,
-    description:"Una SUV espaciosa para compartir aventuras en familia."
-  },
-
-  {
-    id:"kia-seltos",
-    brand:"Kia",
-    model:"Seltos",
-    type:"SUV",
-    seats:5,
-    description:"Una SUV compacta con estilo para moverte a tu propio ritmo."
-  },
-
-  {
-    id:"kia-k5",
-    brand:"Kia",
-    model:"K5",
-    type:"Sedán",
-    seats:5,
-    description:"Una silueta deportiva para disfrutar cada kilómetro."
-  },
-
-  {
-    id:"kia-carnival",
-    brand:"Kia",
-    model:"Carnival",
-    type:"Miniván",
-    seats:8,
-    description:"Una alternativa espaciosa para viajar en grupo y llevar equipaje."
-  }
-
-];
-
-/* ===================================
-   ELEMENTOS PRINCIPALES
-=================================== */
-
-const $ = id => document.getElementById(id);
-
-const grid = $("vehicleGrid");
-
-const brandFilter = $("brandFilter");
-
-const typeFilter = $("typeFilter");
-
-const search = $("search");
-
-const dialog = $("vehicleDialog");
-
-let favoritesOnly = false;
-
-let favorites = new Set();
-
-let currentSlide = 0;
-
-/* ===================================
-   CARGAR FAVORITOS
-=================================== */
-
-try{
-
-  const saved = JSON.parse(
-    localStorage.getItem("monero-favorites") || "[]"
-  );
-
-  if(Array.isArray(saved)){
-
-    favorites = new Set(
-
-      saved.filter(id =>
-        vehicles.some(vehicle => vehicle.id === id)
-      )
-
-    );
-
-  }
-
-}catch(error){
-
-  favorites = new Set();
-
-}
-
-/* ===================================
-   GUARDAR FAVORITOS
-=================================== */
-
-function saveFavorites(){
-
-  try{
-
-    localStorage.setItem(
-      "monero-favorites",
-      JSON.stringify([...favorites])
-    );
-
-  }catch(error){}
-
-  $("favoriteCount").textContent = favorites.size;
-
-}
-
-/* ===================================
-   FOTOGRAFÍAS DE GITHUB
-=================================== */
-
-function vehicleImage(vehicle){
-
-  return "./" + vehicle.id + ".jpg";
-
-}
-
-/* ===================================
-   CARRUSEL PRINCIPAL
-=================================== */
-
-function updateHero(){
-
-  const vehicle = vehicles[currentSlide];
-
-  const heroImage = $("heroImage");
-
-  heroImage.src = vehicleImage(vehicle);
-
-  heroImage.alt =
-    vehicle.brand + " " + vehicle.model;
-
-  $("heroBrand").textContent =
-    vehicle.brand.toUpperCase();
-
-  $("heroModel").textContent =
-    vehicle.model;
-
-  $("currentSlide").textContent =
-    String(currentSlide + 1).padStart(2,"0");
-
-}
-
-$("nextSlide").addEventListener("click",()=>{
-
-  currentSlide =
-    (currentSlide + 1) % vehicles.length;
-
-  updateHero();
-
-});
-
-$("previousSlide").addEventListener("click",()=>{
-
-  currentSlide =
-    (currentSlide - 1 + vehicles.length)
-    % vehicles.length;
-
-  updateHero();
-
-});
-
-/* Deslizar fotografía en celulares */
-
-let touchStart = null;
-
-$("heroImage").addEventListener("touchstart",event=>{
-
-  touchStart = event.touches[0].clientX;
-
-},{passive:true});
-
-$("heroImage").addEventListener("touchend",event=>{
-
-  if(touchStart === null)return;
-
-  const difference =
-    event.changedTouches[0].clientX - touchStart;
-
-  if(Math.abs(difference)>55){
-
-    if(difference<0){
-
-      currentSlide =
-        (currentSlide+1)%vehicles.length;
-
-    }else{
-
-      currentSlide =
-        (currentSlide-1+vehicles.length)
-        %vehicles.length;
-
-    }
-
-    updateHero();
-
-  }
-
-  touchStart=null;
-
-},{passive:true});
-
-/* ===================================
-   BUSCADOR
-=================================== */
-
-function normalize(text){
-
-  return String(text)
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g,"");
-
-}
-
-/* ===================================
-   CREAR TARJETAS
-=================================== */
-
-function createCard(vehicle){
-
-  const article =
-    document.createElement("article");
-
-  article.className = "vehicle-card";
-
-  const saved = favorites.has(vehicle.id);
-
-  const number = String(
-    vehicles.indexOf(vehicle) + 1
-  ).padStart(2,"0");
-
-  article.innerHTML = `
-
-    <div class="vehicle-photo">
-
-      <img
-        src="${vehicleImage(vehicle)}"
-        alt="${vehicle.brand} ${vehicle.model}"
-        loading="lazy">
-
-      <span class="vehicle-badge">
-
-        ${vehicle.type}
-
-      </span>
-
-      <button
-        class="favorite-btn ${saved ? "saved" : ""}"
-        data-favorite="${vehicle.id}"
-        aria-label="${saved ? "Quitar de favoritos" : "Guardar en favoritos"} ${vehicle.model}"
-        aria-pressed="${saved}">
-
-        ${saved ? "♥" : "♡"}
-
-      </button>
-
-    </div>
-
-    <div class="vehicle-body">
-
-      <div class="brand-line">
-
-        <span class="vehicle-brand">
-
-          ${vehicle.brand}
-
-        </span>
-
-        <span class="vehicle-code">
-
-          MO-${number}
-
-        </span>
-
-      </div>
-
-      <h3>
-
-        ${vehicle.model}
-
-      </h3>
-
-      <p class="vehicle-description">
-
-        ${vehicle.description}
-
-      </p>
-
-      <div class="specs">
-
-        <span class="spec">
-
-          ${vehicle.seats} plazas*
-
-        </span>
-
-        <span class="spec">
-
-          Automático*
-
-        </span>
-
-        <span class="spec">
-
-          ${vehicle.type}
-
-        </span>
-
-      </div>
-
-      <div class="card-bottom">
-
-        <div class="rate">
-
-          Consultar tarifa
-
-          <small>
-
-            Alquiler por día
-
-          </small>
-
-        </div>
-
-        <button
-          class="details-btn"
-          data-details="${vehicle.id}">
-
-          Ver detalles →
-
-        </button>
-
-      </div>
-
-    </div>
-
-  `;
-
-  const image = article.querySelector("img");
-
-  image.addEventListener("error",()=>{
-
-    const fallback = document.createElement("div");
-
-    fallback.className = "photo-error";
-
-    fallback.textContent =
-      vehicle.brand + " " +
-      vehicle.model +
-      " · Fotografía no disponible";
-
-    image.replaceWith(fallback);
-
+(function(){
+  "use strict";
+
+  var vehicles = [
+    {id:"hyundai-tucson",    brand:"Hyundai", name:"Tucson",    type:"SUV",     seats:5},
+    {id:"hyundai-santa-fe",  brand:"Hyundai", name:"Santa Fe",  type:"SUV",     seats:7},
+    {id:"hyundai-creta",     brand:"Hyundai", name:"Creta",     type:"SUV",     seats:5},
+    {id:"hyundai-elantra",   brand:"Hyundai", name:"Elantra",   type:"Sedán",   seats:5},
+    {id:"hyundai-sonata",    brand:"Hyundai", name:"Sonata",    type:"Sedán",   seats:5},
+    {id:"kia-sportage",      brand:"Kia",     name:"Sportage",  type:"SUV",     seats:5},
+    {id:"kia-sorento",       brand:"Kia",     name:"Sorento",   type:"SUV",     seats:7},
+    {id:"kia-seltos",        brand:"Kia",     name:"Seltos",    type:"SUV",     seats:5},
+    {id:"kia-k5",            brand:"Kia",     name:"K5",        type:"Sedán",   seats:5},
+    {id:"kia-carnival",      brand:"Kia",     name:"Carnival",  type:"Miniván", seats:8}
+  ];
+  vehicles.forEach(function(v,i){
+    v.code = "MO-" + String(i+1).padStart(2,"0");
+    v.full = v.brand + " " + v.name;
+    v.img  = "./" + v.id + ".jpg";
   });
 
-  return article;
-
-}
-
-/* ===================================
-   MOSTRAR CATÁLOGO
-=================================== */
-
-function renderCatalog(){
-
-  const query = normalize(search.value.trim());
-
-  const filtered = vehicles.filter(vehicle=>{
-
-    const brandMatches =
-
-      brandFilter.value === "all" ||
-      vehicle.brand === brandFilter.value;
-
-    const typeMatches =
-
-      typeFilter.value === "all" ||
-      vehicle.type === typeFilter.value;
-
-    const favoritesMatch =
-
-      !favoritesOnly ||
-      favorites.has(vehicle.id);
-
-    const searchable = normalize(
-
-      vehicle.brand + " " +
-      vehicle.model + " " +
-      vehicle.type
-
-    );
-
-    return brandMatches &&
-           typeMatches &&
-           favoritesMatch &&
-           searchable.includes(query);
-
-  });
-
-  grid.replaceChildren();
-
-  filtered.forEach(vehicle=>{
-
-    grid.appendChild(createCard(vehicle));
-
-  });
-
-  $("resultCount").textContent =
-
-    "Mostrando " +
-    filtered.length +
-    " de " +
-    vehicles.length +
-    " vehículos";
-
-  $("empty").hidden = filtered.length !== 0;
-
-  $("empty").textContent = favoritesOnly
-
-    ? "No tienes favoritos que coincidan con estos filtros."
-
-    : "No encontramos vehículos con estos filtros.";
-
-  $("favoriteCount").textContent = favorites.size;
-
-}
-
-/* ===================================
-   FAVORITOS
-=================================== */
-
-function toggleFavorite(id){
-
-  if(favorites.has(id)){
-
-    favorites.delete(id);
-
-  }else{
-
-    favorites.add(id);
-
-  }
-
-  saveFavorites();
-
-  renderCatalog();
-
-}
-
-$("favoritesToggle").addEventListener("click",()=>{
-
-  favoritesOnly = !favoritesOnly;
-
-  $("favoritesToggle").classList.toggle(
-    "active",
-    favoritesOnly
-  );
-
-  $("favoritesToggle").setAttribute(
-    "aria-pressed",
-    String(favoritesOnly)
-  );
-
-  renderCatalog();
-
-  $("flota").scrollIntoView({
-    behavior:"smooth"
-  });
-
-});
-
-/* ===================================
-   DETALLES
-=================================== */
-
-function openVehicle(id){
-
-  const vehicle = vehicles.find(
-    item => item.id === id
-  );
-
-  if(!vehicle)return;
-
-  $("modalImage").src = vehicleImage(vehicle);
-
-  $("modalImage").alt =
-    vehicle.brand + " " + vehicle.model;
-
-  $("modalContent").innerHTML = `
-
-    <div class="vehicle-brand">
-
-      ${vehicle.brand}
-
-    </div>
-
-    <h2>
-
-      ${vehicle.model}
-
-    </h2>
-
-    <p>
-
-      ${vehicle.description}
-
-    </p>
-
-    <div class="modal-row">
-
-      <span>Marca</span>
-
-      <strong>${vehicle.brand}</strong>
-
-    </div>
-
-    <div class="modal-row">
-
-      <span>Modelo</span>
-
-      <strong>${vehicle.model}</strong>
-
-    </div>
-
-    <div class="modal-row">
-
-      <span>Categoría</span>
-
-      <strong>${vehicle.type}</strong>
-
-    </div>
-
-    <div class="modal-row">
-
-      <span>Capacidad de referencia</span>
-
-      <strong>${vehicle.seats} plazas</strong>
-
-    </div>
-
-    <div class="modal-row">
-
-      <span>Transmisión de referencia</span>
-
-      <strong>Automática</strong>
-
-    </div>
-
-    <div class="modal-row">
-
-      <span>Tarifa diaria</span>
-
-      <strong>Por consultar</strong>
-
-    </div>
-
-    <p>
-
-      Confirma la versión, capacidad,
-      disponibilidad y condiciones de alquiler
-      antes de reservar.
-
-    </p>
-
-    <button
-      class="primary-btn"
-      id="backToCatalog">
-
-      Volver al catálogo
-
-    </button>
-
-  `;
-
-  $("backToCatalog").onclick = ()=>{
-
-    dialog.close();
-
+  var descriptions = {
+    "SUV":"Cómoda y versátil, ideal para ciudad, carretera y viajes en familia.",
+    "Sedán":"Elegante y eficiente, pensado para trayectos cómodos en ciudad y carretera.",
+    "Miniván":"Espacio para todo el grupo y su equipaje, ideal para viajes largos."
   };
 
-  dialog.showModal();
+  var FAV_KEY = "monero-favorites";
+  var state = {brand:"Todas", type:"Todos", q:"", onlyFav:false};
+  var favorites = loadFavs();
+  var current = 0, timer = null;
 
-}
+  function $(id){ return document.getElementById(id); }
 
-grid.addEventListener("click",event=>{
-
-  const favoriteButton =
-    event.target.closest("[data-favorite]");
-
-  const detailsButton =
-    event.target.closest("[data-details]");
-
-  if(favoriteButton){
-
-    toggleFavorite(
-      favoriteButton.dataset.favorite
-    );
-
+  function loadFavs(){
+    try{
+      var raw = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
+      return Array.isArray(raw) ? raw : [];
+    }catch(e){ return []; }
+  }
+  function saveFavs(){
+    try{ localStorage.setItem(FAV_KEY, JSON.stringify(favorites)); }catch(e){}
+  }
+  function isFav(id){ return favorites.indexOf(id) !== -1; }
+  function toggleFav(id){
+    var i = favorites.indexOf(id);
+    if(i === -1) favorites.push(id); else favorites.splice(i,1);
+    saveFavs();
+    updateFavUI();
+    renderGrid();
+    if(dialog.open && activeId === id) syncDialogFav();
+  }
+  function updateFavUI(){
+    $("favCount").textContent = favorites.length;
+    var btn = $("favToggle");
+    btn.classList.toggle("active", state.onlyFav);
+    btn.setAttribute("aria-pressed", state.onlyFav ? "true" : "false");
   }
 
-  if(detailsButton){
+  /* ---------- Filtros ---------- */
+  var brands = ["Todas"].concat(unique(vehicles.map(function(v){return v.brand;})));
+  var types  = ["Todos"].concat(unique(vehicles.map(function(v){return v.type;})));
+  function unique(a){ return a.filter(function(x,i){ return a.indexOf(x) === i; }); }
 
-    openVehicle(
-      detailsButton.dataset.details
-    );
-
+  function renderChips(container, list, key, allValue){
+    container.innerHTML = "";
+    list.forEach(function(value){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip" + (state[key] === value ? " active" : "");
+      b.textContent = value;
+      b.addEventListener("click", function(){
+        state[key] = value;
+        renderFilters();
+        renderGrid();
+      });
+      container.appendChild(b);
+    });
+  }
+  function renderFilters(){
+    renderChips($("brandFilters"), brands, "brand");
+    renderChips($("typeFilters"), types, "type");
   }
 
-});
+  function filtered(){
+    var q = state.q.trim().toLowerCase();
+    return vehicles.filter(function(v){
+      if(state.brand !== "Todas" && v.brand !== state.brand) return false;
+      if(state.type !== "Todos" && v.type !== state.type) return false;
+      if(state.onlyFav && !isFav(v.id)) return false;
+      if(q){
+        var hay = (v.full + " " + v.type + " " + v.code).toLowerCase();
+        if(hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+  }
 
-$("closeDialog").addEventListener("click",()=>{
+  /* ---------- Tarjetas ---------- */
+  var heartSVG = '<svg viewBox="0 0 24 24" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-9.6-9.3C1 8.4 2.9 5 6.2 5c2 0 3.2 1 3.8 2.1h.0C10.600 6 11.800 5 13.800 5c3.300 0 5.200 3.400 3.800 6.700C19.500 16.400 12 21 12 21z" transform="translate(0 0)"/></svg>';
 
-  dialog.close();
+  function renderGrid(){
+    var grid = $("grid");
+    var list = filtered();
+    grid.innerHTML = "";
 
-});
+    var txt = list.length + (list.length === 1 ? " vehículo" : " vehículos");
+    if(state.onlyFav) txt += " · solo favoritos";
+    $("resultCount").textContent = txt;
 
-dialog.addEventListener("click",event=>{
-
-  if(event.target === dialog){
-
-    const rect = dialog.getBoundingClientRect();
-
-    if(
-
-      event.clientX < rect.left ||
-      event.clientX > rect.right ||
-      event.clientY < rect.top ||
-      event.clientY > rect.bottom
-
-    ){
-
-      dialog.close();
-
+    if(!list.length){
+      var e = document.createElement("div");
+      e.className = "empty";
+      e.textContent = state.onlyFav && !favorites.length
+        ? "Aún no tienes favoritos. Toca el corazón en cualquier vehículo."
+        : "No encontramos vehículos con esos filtros.";
+      grid.appendChild(e);
+      return;
     }
 
+    list.forEach(function(v){
+      var card = document.createElement("article");
+      card.className = "card";
+      card.innerHTML =
+        '<div class="card-img">' +
+          '<img loading="lazy" src="' + v.img + '" alt="' + v.full + '">' +
+          '<button class="heart' + (isFav(v.id) ? ' on' : '') + '" type="button" aria-label="Favorito">' + heartSVG + '</button>' +
+        '</div>' +
+        '<div class="card-body">' +
+          '<div>' +
+            '<div class="card-brand">' + v.brand + '</div>' +
+            '<h3 class="card-title">' + v.name + '</h3>' +
+            '<div class="card-meta">' + v.type + ' · ' + v.seats + ' asientos</div>' +
+          '</div>' +
+          '<span class="card-code">' + v.code + '</span>' +
+        '</div>';
+
+      var wrapImg = card.querySelector(".card-img");
+      card.querySelector("img").addEventListener("error", function(){
+        this.style.display = "none";
+        wrapImg.classList.add("noimg");
+      });
+      card.querySelector(".heart").addEventListener("click", function(ev){
+        ev.stopPropagation();
+        toggleFav(v.id);
+      });
+      card.addEventListener("click", function(){ openDialog(v.id); });
+      grid.appendChild(card);
+    });
   }
 
-});
+  /* ---------- Diálogo ---------- */
+  var dialog = $("vehicleDialog");
+  var activeId = null;
 
-/* ===================================
-   FILTROS
-=================================== */
-
-brandFilter.addEventListener(
-  "change",
-  renderCatalog
-);
-
-typeFilter.addEventListener(
-  "change",
-  renderCatalog
-);
-
-search.addEventListener(
-  "input",
-  renderCatalog
-);
-
-$("clearFilters").addEventListener("click",()=>{
-
-  brandFilter.value = "all";
-
-  typeFilter.value = "all";
-
-  search.value = "";
-
-  favoritesOnly = false;
-
-  $("favoritesToggle").classList.remove("active");
-
-  $("favoritesToggle").setAttribute(
-    "aria-pressed",
-    "false"
-  );
-
-  renderCatalog();
-
-});
-
-/* ===================================
-   MENÚ DE CELULARES
-=================================== */
-
-$("menuButton").addEventListener("click",()=>{
-
-  const open = $("menu").classList.toggle("open");
-
-  $("menuButton").textContent = open ? "×" : "☰";
-
-  $("menuButton").setAttribute(
-    "aria-expanded",
-    String(open)
-  );
-
-  $("menuButton").setAttribute(
-    "aria-label",
-    open ? "Cerrar menú" : "Abrir menú"
-  );
-
-});
-
-$("menu").querySelectorAll("a").forEach(link=>{
-
-  link.addEventListener("click",()=>{
-
-    $("menu").classList.remove("open");
-
-    $("menuButton").textContent = "☰";
-
-    $("menuButton").setAttribute(
-      "aria-expanded",
-      "false"
-    );
-
-    $("menuButton").setAttribute(
-      "aria-label",
-      "Abrir menú"
-    );
-
+  function openDialog(id){
+    var v = vehicles.filter(function(x){return x.id === id;})[0];
+    if(!v) return;
+    activeId = id;
+    $("dlgImg").src = v.img;
+    $("dlgImg").alt = v.full;
+    $("dlgBrand").textContent = v.brand;
+    $("dlgName").textContent = v.name;
+    var extra = v.seats >= 7 ? " Capacidad para " + v.seats + " pasajeros." : "";
+    $("dlgDesc").textContent = descriptions[v.type] + extra;
+    $("dlgCode").textContent = v.code;
+    $("dlgType").textContent = v.type;
+    $("dlgSeats").textContent = v.seats + " pasajeros";
+    syncDialogFav();
+    if(typeof dialog.showModal === "function") dialog.showModal();
+    else dialog.setAttribute("open","");
+  }
+  function syncDialogFav(){
+    $("dlgFav").textContent = isFav(activeId) ? "Quitar de favoritos" : "Guardar en favoritos";
+  }
+  function closeDialog(){
+    if(typeof dialog.close === "function") dialog.close();
+    else dialog.removeAttribute("open");
+  }
+  $("dlgClose").addEventListener("click", closeDialog);
+  $("dlgClose2").addEventListener("click", closeDialog);
+  $("dlgFav").addEventListener("click", function(){ toggleFav(activeId); });
+  dialog.addEventListener("click", function(e){
+    if(e.target === dialog) closeDialog();
   });
 
-});
+  /* ---------- Carrusel ---------- */
+  var heroImg = $("heroImage");
+  function showSlide(n){
+    current = (n + vehicles.length) % vehicles.length;
+    var v = vehicles[current];
+    heroImg.classList.add("fade");
+    setTimeout(function(){
+      heroImg.src = v.img;
+      heroImg.alt = v.full;
+      heroImg.classList.remove("fade");
+    }, 180);
+    $("heroName").textContent = v.full;
+    $("heroMeta").textContent = v.type + " · " + v.seats + " asientos";
+    $("heroCount").textContent = String(current+1).padStart(2,"0") + " / " + String(vehicles.length).padStart(2,"0");
+  }
+  function restartTimer(){
+    clearInterval(timer);
+    timer = setInterval(function(){ showSlide(current+1); }, 5500);
+  }
+  $("prevBtn").addEventListener("click", function(){ showSlide(current-1); restartTimer(); });
+  $("nextBtn").addEventListener("click", function(){ showSlide(current+1); restartTimer(); });
 
-/* ===================================
-   INICIAR PÁGINA
-=================================== */
+  var startX = null;
+  var car = $("carousel");
+  car.addEventListener("touchstart", function(e){ startX = e.touches[0].clientX; }, {passive:true});
+  car.addEventListener("touchend", function(e){
+    if(startX === null) return;
+    var dx = e.changedTouches[0].clientX - startX;
+    if(Math.abs(dx) > 40){ showSlide(current + (dx < 0 ? 1 : -1)); restartTimer(); }
+    startX = null;
+  }, {passive:true});
 
-$("year").textContent =
-  new Date().getFullYear();
+  /* ---------- Controles generales ---------- */
+  $("searchInput").addEventListener("input", function(e){
+    state.q = e.target.value;
+    renderGrid();
+  });
+  $("clearBtn").addEventListener("click", function(){
+    state = {brand:"Todas", type:"Todos", q:"", onlyFav:false};
+    $("searchInput").value = "";
+    renderFilters();
+    updateFavUI();
+    renderGrid();
+  });
+  $("favToggle").addEventListener("click", function(){
+    state.onlyFav = !state.onlyFav;
+    updateFavUI();
+    renderGrid();
+    if(state.onlyFav) $("vehiculos").scrollIntoView({behavior:"smooth"});
+  });
 
-updateHero();
+  var nav = $("mainNav"), menuBtn = $("menuBtn");
+  menuBtn.addEventListener("click", function(){
+    var open = nav.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  nav.addEventListener("click", function(e){
+    if(e.target.tagName === "A"){
+      nav.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded","false");
+    }
+  });
 
-renderCatalog();
+  $("year").textContent = new Date().getFullYear();
 
+  /* ---------- Inicio ---------- */
+  renderFilters();
+  updateFavUI();
+  renderGrid();
+  heroImg.src = vehicles[0].img;
+  heroImg.alt = vehicles[0].full;
+  $("heroName").textContent = vehicles[0].full;
+  $("heroMeta").textContent = vehicles[0].type + " · " + vehicles[0].seats + " asientos";
+  $("heroCount").textContent = "01 / " + String(vehicles.length).padStart(2,"0");
+  restartTimer();
+})();
 </script>
-
 </body>
 </html>
