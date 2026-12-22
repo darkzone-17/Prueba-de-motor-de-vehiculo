@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Monero Rent a Car</title>
-<meta name="description" content="Alquiler de vehículos Hyundai y Kia en República Dominicana.">
+<meta name="description" content="Alquiler de vehículos Hyundai y Kia en República Dominicana. Reserva por WhatsApp.">
 <meta name="theme-color" content="#0a0a0a">
 <style>
 :root{
@@ -15,6 +15,7 @@
   --muted:#8d8d8d;
   --red:#ed1026;
   --red-soft:#ff3548;
+  --green:#25d366;
   --radius:6px;
   --max:1120px;
 }
@@ -30,8 +31,9 @@ body{
 img{display:block;max-width:100%}
 button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 a{color:inherit;text-decoration:none}
+input,select,textarea{color-scheme:dark}
 .wrap{width:min(var(--max),100% - 40px);margin-inline:auto}
-section{padding:88px 0}
+section{padding:88px 0;scroll-margin-top:68px}
 .eyebrow{
   font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
   color:var(--red);font-weight:600;margin-bottom:14px;
@@ -49,6 +51,8 @@ h2{font-size:clamp(1.7rem,3.4vw,2.4rem)}
 .btn:hover{border-color:var(--text)}
 .btn.primary{background:var(--red);border-color:var(--red);color:#fff}
 .btn.primary:hover{background:var(--red-soft);border-color:var(--red-soft)}
+.btn.whatsapp{background:var(--green);border-color:var(--green);color:#06210f;width:100%;padding:15px 24px}
+.btn.whatsapp:hover{filter:brightness(1.08)}
 
 /* Header */
 header{
@@ -64,9 +68,10 @@ header{
 .brand-text strong{font-size:1rem;letter-spacing:.12em}
 .brand-text strong span{color:var(--red)}
 .brand-text small{font-size:.58rem;letter-spacing:.35em;color:var(--muted);margin-top:3px}
-nav ul{display:flex;gap:30px;list-style:none}
+nav ul{display:flex;gap:28px;list-style:none}
 nav a{font-size:.85rem;color:var(--muted);transition:.2s}
 nav a:hover{color:var(--text)}
+nav a.cta{color:var(--red-soft);font-weight:600}
 .nav-right{display:flex;align-items:center;gap:8px}
 .fav-btn{
   display:flex;align-items:center;gap:8px;padding:8px 16px;
@@ -99,9 +104,7 @@ nav a:hover{color:var(--text)}
 }
 .slide-frame img{width:100%;height:100%;object-fit:cover;transition:opacity .35s}
 .slide-frame img.fade{opacity:0}
-.slide-info{
-  display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:12px;
-}
+.slide-info{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:12px}
 .slide-info strong{display:block;font-weight:600}
 .slide-info small{color:var(--muted)}
 .slide-controls{display:flex;align-items:center;gap:14px}
@@ -133,11 +136,16 @@ nav a:hover{color:var(--text)}
 .chip:hover{color:var(--text);border-color:var(--muted)}
 .chip.active{background:var(--text);color:#0a0a0a;border-color:var(--text)}
 .result-row{
-  display:flex;justify-content:space-between;align-items:center;
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
   font-size:.82rem;color:var(--muted);margin-bottom:22px;
 }
 .link-btn{color:var(--muted);font-size:.82rem;text-decoration:underline;text-underline-offset:4px}
 .link-btn:hover{color:var(--red-soft)}
+.test-note{
+  font-size:.78rem;color:var(--muted);margin-bottom:22px;
+  padding:10px 14px;border:1px dashed var(--line);border-radius:var(--radius);
+}
+.test-note b{color:var(--red-soft);font-weight:600}
 
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 24px}
 .card{cursor:pointer}
@@ -164,11 +172,65 @@ nav a:hover{color:var(--text)}
 .card-brand{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-bottom:2px}
 .card-title{font-size:1.1rem;font-weight:600}
 .card-meta{font-size:.82rem;color:var(--muted)}
-.card-code{font-size:.72rem;color:var(--muted);letter-spacing:.1em;padding-top:4px}
+.card-price{text-align:right;white-space:nowrap}
+.card-price b{display:block;font-size:1.1rem;font-weight:600}
+.card-price small{font-size:.72rem;color:var(--muted)}
 .empty{
   grid-column:1/-1;text-align:center;padding:64px 0;color:var(--muted);
   border:1px dashed var(--line);border-radius:var(--radius);
 }
+
+/* Reservar */
+.book{border-top:1px solid var(--line)}
+.book-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start;margin-top:36px}
+.form{display:flex;flex-direction:column;gap:22px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field label{
+  display:block;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:6px;
+}
+.field input,.field select,.field textarea{
+  width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);
+  color:var(--text);padding:10px 0;font:inherit;font-size:1rem;outline:none;
+  border-radius:0;transition:.2s;
+}
+.field select option{background:#121212;color:#f2f2f2}
+.field textarea{resize:vertical;min-height:70px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--red)}
+.field input::placeholder,.field textarea::placeholder{color:var(--muted)}
+.form-msg{font-size:.85rem;color:var(--red-soft);min-height:1.2em}
+
+.summary{
+  border:1px solid var(--line);border-radius:var(--radius);padding:28px;
+  background:var(--surface);position:sticky;top:92px;
+}
+.summary h3{font-size:1.1rem;margin-bottom:18px}
+.sum-img{
+  aspect-ratio:16/9;border-radius:var(--radius);overflow:hidden;
+  background:#0a0a0a;border:1px solid var(--line);margin-bottom:18px;
+}
+.sum-img img{width:100%;height:100%;object-fit:cover}
+.sum-img.empty-img{display:grid;place-items:center;color:var(--muted);font-size:.85rem}
+.sum-row{
+  display:flex;justify-content:space-between;gap:12px;font-size:.9rem;
+  padding:10px 0;border-bottom:1px solid var(--line);
+}
+.sum-row span:first-child{color:var(--muted)}
+.sum-row span:last-child{text-align:right}
+.sum-total{
+  display:flex;justify-content:space-between;align-items:baseline;
+  margin:18px 0 22px;
+}
+.sum-total span{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.sum-total b{font-size:2rem;font-weight:600;color:var(--text)}
+.sum-note{font-size:.75rem;color:var(--muted);margin-top:14px;line-height:1.5}
+.preview{
+  display:none;margin-top:18px;padding:14px;border:1px dashed var(--red);
+  border-radius:var(--radius);font-size:.78rem;color:var(--muted);
+}
+.preview.show{display:block}
+.preview b{color:var(--red-soft);display:block;margin-bottom:8px}
+.preview pre{white-space:pre-wrap;font-family:inherit;color:var(--text)}
 
 /* Pasos */
 .steps{border-top:1px solid var(--line)}
@@ -200,7 +262,7 @@ dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(3px)}
 .dlg-img img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
 .dlg-body{padding:34px 30px;display:flex;flex-direction:column}
 .dlg-body h3{font-size:1.8rem;margin-bottom:12px}
-.dlg-body p{color:var(--muted);font-size:.92rem;margin-bottom:22px}
+.dlg-body p.desc{color:var(--muted);font-size:.92rem;margin-bottom:22px}
 .specs{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px;margin-bottom:26px;padding:20px 0;border-block:1px solid var(--line)}
 .specs small{display:block;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .specs b{font-weight:600;font-size:.95rem}
@@ -213,9 +275,10 @@ dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(3px)}
 
 /* Responsive */
 @media (max-width:920px){
-  .hero-grid,.info-grid{grid-template-columns:1fr;gap:40px}
+  .hero-grid,.info-grid,.book-grid{grid-template-columns:1fr;gap:40px}
   .grid{grid-template-columns:repeat(2,1fr)}
   .steps-grid{grid-template-columns:1fr;gap:28px}
+  .summary{position:static}
 }
 @media (max-width:720px){
   section{padding:64px 0}
@@ -235,6 +298,8 @@ dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(3px)}
   .dlg-img{min-height:240px}
   .stats{gap:28px}
   .filter-label{width:100%}
+  .row2{grid-template-columns:1fr}
+  .summary{padding:22px}
 }
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;scroll-behavior:auto!important}
@@ -246,9 +311,7 @@ dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(3px)}
 <!-- Logo MO: la O es una goma -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="moneroLogo" viewBox="0 0 128 60">
-    <!-- M -->
     <polyline points="6,50 6,10 26,36 46,10 46,50" fill="none" stroke="#f2f2f2" stroke-width="6" stroke-linejoin="miter" stroke-linecap="butt"/>
-    <!-- O (goma) -->
     <circle cx="92" cy="30" r="25" fill="none" stroke="#f2f2f2" stroke-width="2" stroke-dasharray="3 3"/>
     <circle cx="92" cy="30" r="21" fill="none" stroke="#2a2a2a" stroke-width="8"/>
     <circle cx="92" cy="30" r="21" fill="none" stroke="#f2f2f2" stroke-width="1.5" opacity=".5"/>
@@ -278,6 +341,7 @@ dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(3px)}
       <ul>
         <li><a href="#inicio">Inicio</a></li>
         <li><a href="#vehiculos">Vehículos</a></li>
+        <li><a href="#reservar" class="cta">Reservar</a></li>
         <li><a href="#como-alquilar">Cómo alquilar</a></li>
         <li><a href="#informacion">Información</a></li>
       </ul>
@@ -302,14 +366,14 @@ dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(3px)}
       <div>
         <p class="eyebrow">Hyundai · Kia</p>
         <h1>Tu ruta.<br>Tu estilo.<br><em>Monero.</em></h1>
-        <p>Alquiler de vehículos Hyundai y Kia. Elige tu modelo, revisa los detalles y consulta tu tarifa.</p>
+        <p>Alquiler de vehículos Hyundai y Kia. Elige tu modelo, calcula tu precio y reserva por WhatsApp.</p>
         <div class="hero-actions">
-          <a class="btn primary" href="#vehiculos">Ver vehículos</a>
-          <a class="btn" href="#como-alquilar">Cómo alquilar</a>
+          <a class="btn primary" href="#reservar">Reservar ahora</a>
+          <a class="btn" href="#vehiculos">Ver vehículos</a>
         </div>
         <div class="stats">
           <div><b>10</b><span>Modelos</span></div>
-          <div><b>02</b><span>Marcas</span></div>
+          <div><b id="minPrice">US$ 40</b><span>Desde / día</span></div>
           <div><b>03</b><span>Categorías</span></div>
         </div>
       </div>
@@ -339,6 +403,8 @@ dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(3px)}
         <h2>Nuestros vehículos</h2>
       </div>
 
+      <p class="test-note"><b>Precios de prueba.</b> Tarifas por día en dólares (US$). Las tarifas finales se confirman por WhatsApp.</p>
+
       <div class="toolbar">
         <label class="search">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
@@ -357,6 +423,63 @@ dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(3px)}
     </div>
   </section>
 
+  <!-- Reservar -->
+  <section class="book" id="reservar">
+    <div class="wrap">
+      <p class="eyebrow">Reserva</p>
+      <h2>Reserva tu vehículo</h2>
+      <p class="muted" style="margin-top:12px;max-width:520px">Elige el vehículo y las fechas, revisa el total estimado y envía tu solicitud por WhatsApp.</p>
+
+      <div class="book-grid">
+        <form class="form" id="bookForm" novalidate>
+          <div class="field">
+            <label for="fName">Tu nombre</label>
+            <input id="fName" type="text" placeholder="Nombre y apellido" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="fVehicle">Vehículo</label>
+            <select id="fVehicle"></select>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="fPick">Fecha de recogida</label>
+              <input id="fPick" type="date">
+            </div>
+            <div class="field">
+              <label for="fReturn">Fecha de devolución</label>
+              <input id="fReturn" type="date">
+            </div>
+          </div>
+          <div class="field">
+            <label for="fPlace">Lugar de entrega</label>
+            <select id="fPlace">
+              <option value="">Selecciona un lugar</option>
+              <option>Aeropuerto Las Américas (SDQ)</option>
+              <option>Aeropuerto de Punta Cana (PUJ)</option>
+              <option>Aeropuerto del Cibao, Santiago (STI)</option>
+              <option>Otro lugar (lo coordinamos por WhatsApp)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fNote">Notas (opcional)</label>
+            <textarea id="fNote" placeholder="Hora aproximada, número de personas, etc."></textarea>
+          </div>
+          <p class="form-msg" id="formMsg" role="alert" aria-live="polite"></p>
+        </form>
+
+        <aside class="summary" aria-label="Resumen de la reserva">
+          <h3>Resumen</h3>
+          <div class="sum-img empty-img" id="sumImg">Elige un vehículo</div>
+          <div id="sumRows"></div>
+          <div class="sum-total"><span>Total estimado</span><b id="sumTotal">US$ 0</b></div>
+          <button class="btn whatsapp" id="sendBtn" type="button">Enviar solicitud por WhatsApp</button>
+          <div class="preview" id="preview"><b>Modo de prueba</b><pre id="previewText"></pre></div>
+          <p class="sum-note">Precios de prueba. El total es un estimado: la disponibilidad y la tarifa final se confirman por WhatsApp.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
   <!-- Pasos -->
   <section class="steps" id="como-alquilar">
     <div class="wrap">
@@ -364,8 +487,8 @@ dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(3px)}
       <h2>Cómo alquilar</h2>
       <div class="steps-grid">
         <div class="step"><span class="num">01</span><h3>Elige tu vehículo</h3><p>Usa los filtros y el buscador para encontrar el modelo que mejor se adapta a tu viaje.</p></div>
-        <div class="step"><span class="num">02</span><h3>Revisa los detalles</h3><p>Consulta categoría, capacidad de pasajeros y guarda tus favoritos para comparar.</p></div>
-        <div class="step"><span class="num">03</span><h3>Consulta tu tarifa</h3><p>Contáctanos con el código del vehículo y confirmamos disponibilidad y precio.</p></div>
+        <div class="step"><span class="num">02</span><h3>Escoge tus fechas</h3><p>Selecciona recogida y devolución. La calculadora te muestra el total estimado al instante.</p></div>
+        <div class="step"><span class="num">03</span><h3>Envía por WhatsApp</h3><p>Tu solicitud llega lista con todos los datos y te confirmamos disponibilidad y precio final.</p></div>
       </div>
     </div>
   </section>
@@ -377,14 +500,14 @@ dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(3px)}
         <p class="eyebrow">Información</p>
         <h2>Alquila con claridad</h2>
         <p class="muted" style="margin-top:16px;max-width:380px">
-          Tarifas, requisitos y datos de contacto se publicarán aquí muy pronto.
+          Requisitos y condiciones de alquiler se publicarán aquí muy pronto.
         </p>
       </div>
       <ul>
         <li>Vehículos Hyundai y Kia en distintas categorías.</li>
-        <li>SUV, sedanes y miniván para toda ocasión.</li>
-        <li>Guarda tus favoritos y compáralos con calma.</li>
-        <li>Tarifas disponibles bajo consulta.</li>
+        <li>Tarifas por día en dólares (US$).</li>
+        <li>Solicitud directa por WhatsApp, sin registros ni complicaciones.</li>
+        <li>Entrega en aeropuertos o en el lugar que coordinemos.</li>
       </ul>
     </div>
   </section>
@@ -407,16 +530,16 @@ dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(3px)}
     <div class="dlg-body">
       <p class="eyebrow" id="dlgBrand" style="margin-bottom:8px"></p>
       <h3 id="dlgName"></h3>
-      <p id="dlgDesc"></p>
+      <p class="desc" id="dlgDesc"></p>
       <div class="specs">
         <div><small>Código</small><b id="dlgCode"></b></div>
         <div><small>Categoría</small><b id="dlgType"></b></div>
         <div><small>Asientos</small><b id="dlgSeats"></b></div>
-        <div><small>Tarifa</small><b>Consultar tarifa</b></div>
+        <div><small>Tarifa (prueba)</small><b id="dlgPrice"></b></div>
       </div>
       <div class="dlg-actions">
-        <button class="btn primary" id="dlgFav" type="button">Guardar en favoritos</button>
-        <button class="btn" id="dlgClose2" type="button">Cerrar</button>
+        <button class="btn primary" id="dlgReserve" type="button">Reservar este vehículo</button>
+        <button class="btn" id="dlgFav" type="button">Guardar en favoritos</button>
       </div>
     </div>
   </div>
@@ -426,17 +549,27 @@ dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(3px)}
 (function(){
   "use strict";
 
+  /* =====================================================
+     CONFIGURACIÓN
+     Número de WhatsApp de Monero: código de país + número,
+     solo dígitos, sin +, espacios ni guiones.
+     Ejemplo República Dominicana: 18095551234
+     ===================================================== */
+  var WHATSAPP_NUMBER = "18090000000";
+  var PLACEHOLDER_NUMBER = "18090000000";
+
+  /* Precios de PRUEBA, en dólares por día */
   var vehicles = [
-    {id:"hyundai-tucson",    brand:"Hyundai", name:"Tucson",    type:"SUV",     seats:5},
-    {id:"hyundai-santa-fe",  brand:"Hyundai", name:"Santa Fe",  type:"SUV",     seats:7},
-    {id:"hyundai-creta",     brand:"Hyundai", name:"Creta",     type:"SUV",     seats:5},
-    {id:"hyundai-elantra",   brand:"Hyundai", name:"Elantra",   type:"Sedán",   seats:5},
-    {id:"hyundai-sonata",    brand:"Hyundai", name:"Sonata",    type:"Sedán",   seats:5},
-    {id:"kia-sportage",      brand:"Kia",     name:"Sportage",  type:"SUV",     seats:5},
-    {id:"kia-sorento",       brand:"Kia",     name:"Sorento",   type:"SUV",     seats:7},
-    {id:"kia-seltos",        brand:"Kia",     name:"Seltos",    type:"SUV",     seats:5},
-    {id:"kia-k5",            brand:"Kia",     name:"K5",        type:"Sedán",   seats:5},
-    {id:"kia-carnival",      brand:"Kia",     name:"Carnival",  type:"Miniván", seats:8}
+    {id:"hyundai-tucson",    brand:"Hyundai", name:"Tucson",    type:"SUV",     seats:5, price:55},
+    {id:"hyundai-santa-fe",  brand:"Hyundai", name:"Santa Fe",  type:"SUV",     seats:7, price:75},
+    {id:"hyundai-creta",     brand:"Hyundai", name:"Creta",     type:"SUV",     seats:5, price:45},
+    {id:"hyundai-elantra",   brand:"Hyundai", name:"Elantra",   type:"Sedán",   seats:5, price:40},
+    {id:"hyundai-sonata",    brand:"Hyundai", name:"Sonata",    type:"Sedán",   seats:5, price:50},
+    {id:"kia-sportage",      brand:"Kia",     name:"Sportage",  type:"SUV",     seats:5, price:58},
+    {id:"kia-sorento",       brand:"Kia",     name:"Sorento",   type:"SUV",     seats:7, price:80},
+    {id:"kia-seltos",        brand:"Kia",     name:"Seltos",    type:"SUV",     seats:5, price:48},
+    {id:"kia-k5",            brand:"Kia",     name:"K5",        type:"Sedán",   seats:5, price:52},
+    {id:"kia-carnival",      brand:"Kia",     name:"Carnival",  type:"Miniván", seats:8, price:95}
   ];
   vehicles.forEach(function(v,i){
     v.code = "MO-" + String(i+1).padStart(2,"0");
@@ -456,7 +589,10 @@ dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(3px)}
   var current = 0, timer = null;
 
   function $(id){ return document.getElementById(id); }
+  function money(n){ return "US$ " + Number(n).toLocaleString("en-US"); }
+  function findVehicle(id){ return vehicles.filter(function(x){return x.id === id;})[0]; }
 
+  /* ---------- Favoritos ---------- */
   function loadFavs(){
     try{
       var raw = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
@@ -483,11 +619,11 @@ dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(3px)}
   }
 
   /* ---------- Filtros ---------- */
+  function unique(a){ return a.filter(function(x,i){ return a.indexOf(x) === i; }); }
   var brands = ["Todas"].concat(unique(vehicles.map(function(v){return v.brand;})));
   var types  = ["Todos"].concat(unique(vehicles.map(function(v){return v.type;})));
-  function unique(a){ return a.filter(function(x,i){ return a.indexOf(x) === i; }); }
 
-  function renderChips(container, list, key, allValue){
+  function renderChips(container, list, key){
     container.innerHTML = "";
     list.forEach(function(value){
       var b = document.createElement("button");
@@ -522,7 +658,7 @@ dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(3px)}
   }
 
   /* ---------- Tarjetas ---------- */
-  var heartSVG = '<svg viewBox="0 0 24 24" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-9.6-9.3C1 8.4 2.9 5 6.2 5c2 0 3.2 1 3.8 2.1h.0C10.600 6 11.800 5 13.800 5c3.300 0 5.200 3.400 3.800 6.700C19.500 16.400 12 21 12 21z" transform="translate(0 0)"/></svg>';
+  var heartSVG = '<svg viewBox="0 0 24 24" stroke-linejoin="round"><path d="M12 21s-8-5.2-9.5-10C1.5 7.5 3.5 4.5 6.6 4.5c2 0 3.7 1.1 5.4 3 1.7-1.9 3.4-3 5.4-3 3.1 0 5.1 3 4.1 6.5C20 15.800 12 21 12 21z"/></svg>';
 
   function renderGrid(){
     var grid = $("grid");
@@ -557,7 +693,7 @@ dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(3px)}
             '<h3 class="card-title">' + v.name + '</h3>' +
             '<div class="card-meta">' + v.type + ' · ' + v.seats + ' asientos</div>' +
           '</div>' +
-          '<span class="card-code">' + v.code + '</span>' +
+          '<div class="card-price"><b>' + money(v.price) + '</b><small>por día</small></div>' +
         '</div>';
 
       var wrapImg = card.querySelector(".card-img");
@@ -579,7 +715,7 @@ dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(3px)}
   var activeId = null;
 
   function openDialog(id){
-    var v = vehicles.filter(function(x){return x.id === id;})[0];
+    var v = findVehicle(id);
     if(!v) return;
     activeId = id;
     $("dlgImg").src = v.img;
@@ -591,6 +727,7 @@ dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(3px)}
     $("dlgCode").textContent = v.code;
     $("dlgType").textContent = v.type;
     $("dlgSeats").textContent = v.seats + " pasajeros";
+    $("dlgPrice").textContent = money(v.price) + " / día";
     syncDialogFav();
     if(typeof dialog.showModal === "function") dialog.showModal();
     else dialog.setAttribute("open","");
@@ -603,8 +740,12 @@ dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(3px)}
     else dialog.removeAttribute("open");
   }
   $("dlgClose").addEventListener("click", closeDialog);
-  $("dlgClose2").addEventListener("click", closeDialog);
   $("dlgFav").addEventListener("click", function(){ toggleFav(activeId); });
+  $("dlgReserve").addEventListener("click", function(){
+    var id = activeId;
+    closeDialog();
+    selectVehicleForBooking(id);
+  });
   dialog.addEventListener("click", function(e){
     if(e.target === dialog) closeDialog();
   });
@@ -621,7 +762,7 @@ dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(3px)}
       heroImg.classList.remove("fade");
     }, 180);
     $("heroName").textContent = v.full;
-    $("heroMeta").textContent = v.type + " · " + v.seats + " asientos";
+    $("heroMeta").textContent = v.type + " · " + v.seats + " asientos · " + money(v.price) + " / día";
     $("heroCount").textContent = String(current+1).padStart(2,"0") + " / " + String(vehicles.length).padStart(2,"0");
   }
   function restartTimer(){
@@ -640,6 +781,140 @@ dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(3px)}
     if(Math.abs(dx) > 40){ showSlide(current + (dx < 0 ? 1 : -1)); restartTimer(); }
     startX = null;
   }, {passive:true});
+
+  /* =====================================================
+     RESERVA: calendario, calculadora y WhatsApp
+     ===================================================== */
+  var fName = $("fName"), fVehicle = $("fVehicle"), fPick = $("fPick"),
+      fReturn = $("fReturn"), fPlace = $("fPlace"), fNote = $("fNote"),
+      formMsg = $("formMsg");
+
+  function pad(n){ return String(n).padStart(2,"0"); }
+  function iso(d){ return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()); }
+  function parseDate(s){
+    if(!s) return null;
+    var p = s.split("-");
+    return new Date(Number(p[0]), Number(p[1])-1, Number(p[2]));
+  }
+  function addDays(d,n){ var x = new Date(d.getTime()); x.setDate(x.getDate()+n); return x; }
+  function showDate(d){ return pad(d.getDate()) + "/" + pad(d.getMonth()+1) + "/" + d.getFullYear(); }
+
+  /* Lista de vehículos en el formulario */
+  var opt0 = document.createElement("option");
+  opt0.value = ""; opt0.textContent = "Selecciona un vehículo";
+  fVehicle.appendChild(opt0);
+  vehicles.forEach(function(v){
+    var o = document.createElement("option");
+    o.value = v.id;
+    o.textContent = v.full + " — " + money(v.price) + " / día";
+    fVehicle.appendChild(o);
+  });
+
+  /* Fechas mínimas: hoy y mañana */
+  var today = new Date(); today.setHours(0,0,0,0);
+  fPick.min = iso(today);
+  fReturn.min = iso(addDays(today,1));
+
+  function calc(){
+    var v = findVehicle(fVehicle.value);
+    var p = parseDate(fPick.value);
+    var r = parseDate(fReturn.value);
+    var days = 0;
+    if(p && r){
+      days = Math.round((r.getTime() - p.getTime()) / 86400000);
+      if(days < 1) days = 0;
+    }
+    return {v:v, p:p, r:r, days:days, total: (v && days) ? v.price * days : 0};
+  }
+
+  function updateSummary(){
+    var c = calc();
+    var img = $("sumImg");
+    if(c.v){
+      img.className = "sum-img";
+      img.innerHTML = "";
+      var im = document.createElement("img");
+      im.src = c.v.img; im.alt = c.v.full;
+      img.appendChild(im);
+    }else{
+      img.className = "sum-img empty-img";
+      img.textContent = "Elige un vehículo";
+    }
+
+    var rows = "";
+    rows += '<div class="sum-row"><span>Vehículo</span><span>' + (c.v ? c.v.full : "—") + '</span></div>';
+    rows += '<div class="sum-row"><span>Recogida</span><span>' + (c.p ? showDate(c.p) : "—") + '</span></div>';
+    rows += '<div class="sum-row"><span>Devolución</span><span>' + (c.r ? showDate(c.r) : "—") + '</span></div>';
+    rows += '<div class="sum-row"><span>Días</span><span>' + (c.days || "—") + '</span></div>';
+    rows += '<div class="sum-row"><span>Tarifa por día</span><span>' + (c.v ? money(c.v.price) : "—") + '</span></div>';
+    $("sumRows").innerHTML = rows;
+    $("sumTotal").textContent = money(c.total);
+  }
+
+  fPick.addEventListener("change", function(){
+    var p = parseDate(fPick.value);
+    if(p){
+      fReturn.min = iso(addDays(p,1));
+      var r = parseDate(fReturn.value);
+      if(r && r.getTime() <= p.getTime()) fReturn.value = "";
+    }
+    updateSummary();
+  });
+  fReturn.addEventListener("change", updateSummary);
+  fVehicle.addEventListener("change", updateSummary);
+
+  function selectVehicleForBooking(id){
+    fVehicle.value = id;
+    updateSummary();
+    $("reservar").scrollIntoView({behavior:"smooth"});
+  }
+
+  function buildMessage(c){
+    var lines = [
+      "Hola Monero Rent a Car, quiero solicitar una reserva:",
+      "",
+      "Nombre: " + fName.value.trim(),
+      "Vehículo: " + c.v.full + " (" + c.v.code + ")",
+      "Recogida: " + showDate(c.p),
+      "Devolución: " + showDate(c.r),
+      "Lugar de entrega: " + fPlace.value,
+      "Días: " + c.days,
+      "Tarifa: " + money(c.v.price) + " por día",
+      "Total estimado: " + money(c.total)
+    ];
+    var note = fNote.value.trim();
+    if(note) lines.push("Notas: " + note);
+    lines.push("", "Gracias, quedo atento(a) a su confirmación.");
+    return lines.join("\n");
+  }
+
+  $("sendBtn").addEventListener("click", function(){
+    var c = calc();
+    var preview = $("preview");
+    preview.classList.remove("show");
+    formMsg.textContent = "";
+
+    if(!fName.value.trim()){ formMsg.textContent = "Escribe tu nombre."; fName.focus(); return; }
+    if(!c.v){ formMsg.textContent = "Selecciona un vehículo."; return; }
+    if(!c.p){ formMsg.textContent = "Elige la fecha de recogida."; return; }
+    if(c.p.getTime() < today.getTime()){ formMsg.textContent = "La fecha de recogida no puede ser anterior a hoy."; return; }
+    if(!c.r){ formMsg.textContent = "Elige la fecha de devolución."; return; }
+    if(c.days < 1){ formMsg.textContent = "La devolución debe ser después de la recogida."; return; }
+    if(!fPlace.value){ formMsg.textContent = "Selecciona el lugar de entrega."; return; }
+
+    var msg = buildMessage(c);
+
+    if(WHATSAPP_NUMBER === PLACEHOLDER_NUMBER){
+      $("previewText").textContent = msg;
+      preview.classList.add("show");
+      formMsg.textContent = "Modo de prueba: falta configurar el número de WhatsApp de Monero.";
+      return;
+    }
+
+    var url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg);
+    var w = window.open(url, "_blank");
+    if(!w) window.location.href = url;
+  });
 
   /* ---------- Controles generales ---------- */
   $("searchInput").addEventListener("input", function(e){
@@ -675,13 +950,17 @@ dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(3px)}
   $("year").textContent = new Date().getFullYear();
 
   /* ---------- Inicio ---------- */
+  var cheapest = Math.min.apply(null, vehicles.map(function(v){ return v.price; }));
+  $("minPrice").textContent = money(cheapest);
+
   renderFilters();
   updateFavUI();
   renderGrid();
+  updateSummary();
   heroImg.src = vehicles[0].img;
   heroImg.alt = vehicles[0].full;
   $("heroName").textContent = vehicles[0].full;
-  $("heroMeta").textContent = vehicles[0].type + " · " + vehicles[0].seats + " asientos";
+  $("heroMeta").textContent = vehicles[0].type + " · " + vehicles[0].seats + " asientos · " + money(vehicles[0].price) + " / día";
   $("heroCount").textContent = "01 / " + String(vehicles.length).padStart(2,"0");
   restartTimer();
 })();
